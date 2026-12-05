@@ -17,7 +17,7 @@
   <link rel="canonical" href="{{ .Permalink }}">
 
   {{- with .Site.Params.favicon }}
-  <link rel="icon" href="{{ . | absURL }}">
+  <link rel="icon" href="{{ . | strings.TrimPrefix "/" | absURL }}">
   {{- end }}
 
   {{- /* Banner image, used for social cards and structured data */ -}}

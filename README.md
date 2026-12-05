@@ -60,7 +60,7 @@ the next section to configure your site and add banner images on your pages.
       navHome: # Optional, the label of the home link in the navigation bar, by default the site title
       twitterHandle: # Optional, your Twitter / X handle without the @, used for the twitter:site meta tag
       datetimeFormat: January 2, 2006 # Optional, the date format of the pages, a Go layout (this is a theme param, not a Hugo setting)
-      favicon: # Optional, the path of your favicon relative to the site, e.g. /favicon.svg (put the file in your static folder)
+      favicon: # Optional, the path of your favicon relative to the site root, e.g. favicon.svg (put the file in your static folder), kept under baseURL when it has a path
     enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
 
