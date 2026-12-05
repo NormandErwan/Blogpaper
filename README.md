@@ -90,7 +90,7 @@ the next section to configure your site and add banner images on your pages.
         banner: false
         ```
 
-    For example, see the Blogpaper's [example site](https://github.com/NormandErwan/BlogpaperExampleSite):
+    For example, see the Blogpaper's [example site](https://github.com/NormandErwan/Blogpaper/tree/main/exampleSite):
 
       ```bash
       .

@@ -1,0 +1,5 @@
+# Theme configuration, merged into the site's configuration.
+# The Hugo themes gallery reads the supported Hugo versions from here.
+[module.hugoVersion]
+  extended = true
+  min = "0.158.0"
