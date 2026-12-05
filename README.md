@@ -57,10 +57,16 @@ the next section to configure your site and add banner images on your pages.
       subtitleLength: 25 # The number of words on the subtitle of a page
       author:
         name: # Your name
+      navHome: # Optional, the label of the home link in the navigation bar, by default the site title
+      twitterHandle: # Optional, your Twitter / X handle without the @, used for the twitter:site meta tag
+      datetimeFormat: January 2, 2006 # Optional, the date format of the pages, a Go layout (this is a theme param, not a Hugo setting)
+      favicon: # Optional, the path of your favicon relative to the site, e.g. /favicon.svg (put the file in your static folder)
+    enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
 
-    See <https://gohugo.io/getting-started/configuration/> for more configuration settings (such as `datetimeFormat`,
-    `mainSections` or `pagination.pagerSize`).
+    This theme requires Hugo extended 0.158.0 or later.
+    See <https://gohugo.io/getting-started/configuration/> for more configuration settings (such as `mainSections` or
+    `pagination.pagerSize`).
     See also how to configure [post summaries](https://gohugo.io/content-management/summaries/) on the homepage.
 
     Every page can have a subtitle, displayed bellow the title on the header of the page.
