@@ -185,7 +185,8 @@ the images itself.
 
 Markdown images (`![alt](image.jpg)`) of your page bundles or of your `assets` folder are served like
 banners: as WebP images at several widths (never upscaled), with `width`, `height` and lazy loading.
-SVG, GIF and remote images are served as is. To override an attribute, e.g. to load an image above
+SVG, GIF and remote images are served as is. Images of the `figure` shortcode are served the same way;
+its `width`, `height` and `loading` parameters override the theme's values. To override an attribute, e.g. to load an image above
 the fold eagerly, use Hugo's [Markdown attributes](https://gohugo.io/content-management/markdown-attributes/):
 
 ```md
