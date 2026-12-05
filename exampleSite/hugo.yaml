@@ -1,5 +1,5 @@
 baseURL: https://example.com
-languageCode: en
+locale: en
 title: Blogpaper
 theme: Blogpaper
 
