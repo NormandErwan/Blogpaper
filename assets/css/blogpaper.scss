@@ -55,7 +55,7 @@
   --header--main-color-text: #fff;
   --header--main-color-text-rgb: #{to-rgb(#fff)};
   --header--main-color-background: #333;
-  --header--main__banner-above-background: radial-gradient(at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.4));
+  --header--main__banner-above-background: radial-gradient(at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.7));
 
   --content-max-width: 75rem;
 
@@ -99,7 +99,7 @@
 }
 
 html {
-  font-size: 10px;
+  font-size: 62.5%;
 }
 
 body {
@@ -164,6 +164,7 @@ a {
 
   img {
     width: 100%;
+    height: auto;
   }
 
   figcaption {
