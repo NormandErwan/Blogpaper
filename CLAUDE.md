@@ -13,7 +13,7 @@ BEFORE any response, plan or action:
 
 ## Project
 
-Blogpaper is a Hugo theme (Hugo extended + Dart Sass, versions pinned in the workflow's `env`). Build the example site to check a change:
+Blogpaper is a Hugo theme (Hugo + Dart Sass, versions pinned in the workflow's `env`). Build the example site to check a change:
 
 ```bash
 cd exampleSite

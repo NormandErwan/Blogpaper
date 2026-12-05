@@ -10,7 +10,7 @@ See the [style guide](https://normanderwan.github.io/Blogpaper/posts/style-guide
 
 ## Install
 
-1. Make sure you're using the [Hugo extended](https://gohugo.io/getting-started/installing/) version.
+1. Install [Hugo](https://gohugo.io/installation/) 0.158.0 or later (any edition) and [Dart Sass](https://sass-lang.com/install/).
 2. If you're using Hugo for the first time, follow the
 [Hugo's quick start tutorial](https://gohugo.io/getting-started/quick-start/) first.
 3. Copy the theme in your site:
@@ -64,7 +64,7 @@ the next section to configure your site and add banner images on your pages.
     enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
 
-    This theme requires Hugo extended 0.158.0 or later.
+    This theme requires Hugo 0.158.0 or later and Dart Sass.
     See <https://gohugo.io/getting-started/configuration/> for more configuration settings (such as `mainSections` or
     `pagination.pagerSize`).
     See also how to configure [post summaries](https://gohugo.io/content-management/summaries/) on the homepage.
@@ -90,7 +90,7 @@ the next section to configure your site and add banner images on your pages.
         banner: false
         ```
 
-    For example, see the Blogpaper's [example site](https://github.com/NormandErwan/BlogpaperExampleSite):
+    For example, see the Blogpaper's [example site](https://github.com/NormandErwan/Blogpaper/tree/main/exampleSite):
 
       ```bash
       .
@@ -184,7 +184,7 @@ markup:
 
 - I can't generate the site.
   - Problem: I have the error: `Error: error building site: SASS: failed to transform "blogpaper.scss"`.
-  - Solution: Install [Dart Sass](https://sass-lang.com/install/) and make sure it's on your `PATH`. This theme requires Dart Sass, not the deprecated LibSass. Also ensure you're using the [Hugo extended](https://gohugo.io/getting-started/installing/) version.
+  - Solution: Install [Dart Sass](https://sass-lang.com/install/) and make sure it's on your `PATH`. This theme requires Dart Sass, not the deprecated LibSass.
 
 - I want to customize the CSS.
   - Use your own CSS or SCSS files. Simply add the files in your `/assets/` folder.
