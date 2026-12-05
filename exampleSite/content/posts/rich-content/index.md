@@ -27,4 +27,4 @@ Hugo ships with several [Built-in Shortcodes](https://gohugo.io/content-manageme
 
 ## Vimeo Shortcode
 
-{{< vimeo 48912912 >}}
+{{< vimeo id="48912912" title="Vimeo video" >}}

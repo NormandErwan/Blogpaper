@@ -5,6 +5,8 @@ enableRobotsTXT: true
 theme: Blogpaper
 
 markup:
+  highlight:
+    style: github-dark # Hugo's default (monokai) fails WCAG AA contrast
   goldmark:
     renderer:
       unsafe: true
