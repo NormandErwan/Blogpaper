@@ -2,6 +2,12 @@ baseURL: https://example.com
 locale: en
 title: Blogpaper
 enableRobotsTXT: true
+
+# Publish only the page resources that templates use: the banners' resized variants and the
+# images of the figure shortcodes, not the original banner images.
+cascade:
+  - build:
+      publishResources: false
 theme: Blogpaper
 
 markup:
