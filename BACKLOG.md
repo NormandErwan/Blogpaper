@@ -19,7 +19,8 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] Every task below is done or dropped.
   - [ ] The theme still ships no JavaScript, except opt-in features whose task says otherwise.
 - **Tasks:**
-  - [ ] add-i18n-strings
+  - [x] add-i18n-strings
+  - [ ] translate-pagination-labels
   - [ ] add-image-render-hook
   - [ ] add-alert-callouts
   - [ ] add-heading-anchors
@@ -45,15 +46,14 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ## Tasks
 
-### add-i18n-strings: Make the theme's interface strings translatable
+### translate-pagination-labels: Translate the pagination labels
 - **Status:** ready
-- **Context:** Templates hard-code English strings (`Skip to content` in `layouts/baseof.html`, `Site navigation` in `layouts/_partials/nav.html`, and others), so a non-English site must override whole templates. Ananke, Blowfish and Stack ship `i18n/` files. The option tasks of the `modernise-theme` plan add new strings and depend on this one.
-- **Next:** List every user-visible string and `aria-label` in `layouts/`, then move them to `i18n/en.yaml` and call them with `T`.
+- **Context:** `layouts/_partials/list.html` calls `pagination.html`, which the theme does not ship, so Hugo's embedded template renders it with English `aria-label`s (`First`, `Previous`, `Next`, `Last`, `Page N`; https://github.com/gohugoio/hugo/blob/v0.171.0/tpl/tplimpl/embedded/templates/_partials/pagination.html). The example site has a single page of posts, so its build never shows them. Strings follow the `add-i18n-strings` convention: `T "key" | default "English"`, keys in `i18n/en.yaml` and `i18n/fr.yaml`.
+- **Next:** Copy Hugo's embedded pagination template into `layouts/_partials/pagination.html` and route its labels through `T`.
 - **Done when:**
-  - [ ] No user-visible English string is left in `layouts/`.
-  - [ ] `i18n/en.yaml` and `i18n/fr.yaml` exist.
-  - [ ] The README explains how a site overrides or adds a language.
-  - [ ] `hugo --minify --panicOnWarning` passes on the example site.
+  - [ ] With `pagination.pagerSize: 2` on the example site, a French build renders French pagination labels.
+  - [ ] An English build renders the same pagination markup as before.
+  - [ ] `hugo --minify --panicOnWarning` passes on Hugo 0.158 and the pinned version.
 
 ### add-image-render-hook: Serve Markdown images as responsive images
 - **Status:** ready
@@ -71,7 +71,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Next:** Add `layouts/_markup/render-blockquote.html` handling the five GitHub alert types, styled in `assets/css/blogpaper.scss`.
 - **Done when:**
   - [ ] `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION` render as distinct callouts in light and dark mode, meeting WCAG AA contrast.
-  - [ ] Callout titles come from the i18n files when they exist.
+  - [ ] Callout titles come from the i18n files, with the English text as `default` fallback (see `layouts/baseof.html`).
   - [ ] Plain blockquotes render as before.
   - [ ] The example site's style guide shows each alert.
 
