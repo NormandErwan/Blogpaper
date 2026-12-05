@@ -1,9 +1,48 @@
+{{- /*
+  Responsive banner: WebP variants at several widths, never upscaled.
+  Other formats are served as is: SVG cannot be processed, GIF may be animated.
+*/ -}}
+{{- $src := "" -}}
+{{- $srcset := "" -}}
+{{- $sizes := "" -}}
+{{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") .resource.MediaType.SubType -}}
+  {{- $maxWidth := 2000 -}}
+  {{- $widths := slice -}}
+  {{- range slice 480 800 1200 1600 $maxWidth -}}
+    {{- if lt . $.resource.Width -}}
+      {{- $widths = $widths | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if le .resource.Width $maxWidth -}}
+    {{- $widths = $widths | append .resource.Width -}}
+  {{- end -}}
+
+  {{- $candidates := slice -}}
+  {{- range $widths -}}
+    {{- $image := $.resource.Resize (printf "%dx webp" .) -}}
+    {{- $candidates = $candidates | append (printf "%s %dw" $image.RelPermalink .) -}}
+    {{- if or (le . 1200) (not $src) -}}
+      {{- $src = $image.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $srcset = delimit $candidates ", " -}}
+
+  {{- /*
+    Must match assets/css/blogpaper.scss. Summary banners (linked to their page) fill
+    .container: 75rem (750px) minus 2 × 1rem padding. The header banner covers the full
+    width, and its height on narrow screens crops a 16:9 image wider than the viewport.
+  */ -}}
+  {{- $sizes = cond (isset . "page_href") "(min-width: 750px) 730px, calc(100vw - 20px)" "(max-width: 640px) 640px, 100vw" -}}
+{{- else -}}
+  {{- $src = .resource.RelPermalink -}}
+{{- end -}}
+
 <figure class="banner">
   {{- with .page_href -}}
   <a href="{{ . }}">
   {{- end -}}
 
-  <img src="{{ .resource.RelPermalink }}" alt="{{ .alt }}" loading="lazy" decoding="async" />
+  <img src="{{ $src }}" {{- with $srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }} alt="{{ .alt }}" loading="lazy" decoding="async" />
 
   {{- with .page_href -}}
   </a>
