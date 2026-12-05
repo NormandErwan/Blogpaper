@@ -1,0 +1,5 @@
+# Interface strings of the theme. A site overrides one by setting the same key in its own
+# i18n/<language>.yaml file. Templates repeat these English strings as a fallback for languages
+# the theme does not ship.
+skipToContent: Skip to content
+siteNavigation: Site navigation

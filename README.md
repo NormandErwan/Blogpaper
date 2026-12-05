@@ -59,7 +59,7 @@ the next section to configure your site and add banner images on your pages.
         name: # Your name
       navHome: # Optional, the label of the home link in the navigation bar, by default the site title
       twitterHandle: # Optional, your Twitter / X handle without the @, used for the twitter:site meta tag
-      datetimeFormat: January 2, 2006 # Optional, the date format of the pages, a Go layout (this is a theme param, not a Hugo setting)
+      datetimeFormat: ":date_long" # Optional, the date format of the pages: a Go layout like "January 2, 2006" or a localized token like ":date_medium", see https://gohugo.io/functions/time/format/ (this is a theme param, not a Hugo setting)
       favicon: # Optional, the path of your favicon relative to the site root, e.g. favicon.svg (put the file in your static folder), kept under baseURL when it has a path
     enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
@@ -122,6 +122,26 @@ the next section to configure your site and add banner images on your pages.
       href: # Optional, a link on the caption
       alt: # Optional, the alternative text of the banner; empty by default as the banner is decorative
     ```
+
+## Translate the theme
+
+The theme's interface strings (the skip link, the navigation label) come from its `i18n/` folder,
+which ships English (`en`) and French (`fr`). Dates are translated by Hugo.
+
+For a site in another language than English, set its `locale` in your `hugo.yaml`, e.g. `locale: fr`.
+
+- To change a string, or to add a language the theme does not ship, create
+  `i18n/<language>.yaml` in your site, e.g. `i18n/de.yaml`, with the keys of the theme's
+  [`i18n/en.yaml`](i18n/en.yaml):
+
+    ```yml
+    skipToContent: Zum Inhalt springen
+    siteNavigation: Seitennavigation
+    ```
+
+- A key your file lacks falls back to the theme's file for that language, then to English.
+
+See <https://gohugo.io/functions/lang/translate/>.
 
 ## Customise banner height
 

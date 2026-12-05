@@ -2,7 +2,7 @@
 <html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
 {{ partial "head" . }}
 <body>
-  <a class="skip-to-content" href="#main">Skip to content</a>
+  <a class="skip-to-content" href="#main">{{ T "skipToContent" | default "Skip to content" }}</a>
   {{ partial "nav" . }}
   <main id="main" tabindex="-1">
     {{- block "main" . -}}{{- end -}}

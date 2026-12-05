@@ -19,7 +19,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] Every task below is done or dropped.
   - [ ] The theme still ships no JavaScript, except opt-in features whose task says otherwise.
 - **Tasks:**
-  - [ ] add-i18n-strings
+  - [x] add-i18n-strings
   - [ ] add-image-render-hook
   - [ ] add-alert-callouts
   - [ ] add-heading-anchors
@@ -45,16 +45,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ## Tasks
 
-### add-i18n-strings: Make the theme's interface strings translatable
-- **Status:** ready
-- **Context:** Templates hard-code English strings (`Skip to content` in `layouts/baseof.html`, `Site navigation` in `layouts/_partials/nav.html`, and others), so a non-English site must override whole templates. Ananke, Blowfish and Stack ship `i18n/` files. The option tasks of the `modernise-theme` plan add new strings and depend on this one.
-- **Next:** List every user-visible string and `aria-label` in `layouts/`, then move them to `i18n/en.yaml` and call them with `T`.
-- **Done when:**
-  - [ ] No user-visible English string is left in `layouts/`.
-  - [ ] `i18n/en.yaml` and `i18n/fr.yaml` exist.
-  - [ ] The README explains how a site overrides or adds a language.
-  - [ ] `hugo --minify --panicOnWarning` passes on the example site.
-
 ### add-image-render-hook: Serve Markdown images as responsive images
 - **Status:** ready
 - **Context:** Banners are WebP `srcset` variants (`layouts/_partials/banner-figure.html`), but images in content (`![alt](image.jpg)`) are served as is, with no `width`/`height`, lazy loading or variants. A theme image render hook (`layouts/_markup/render-image.html`) fixes this and also publishes the image, which #33's `publishResources: false` needs on Hugo < 0.171. Hugo docs: https://gohugo.io/render-hooks/images/.
@@ -71,7 +61,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Next:** Add `layouts/_markup/render-blockquote.html` handling the five GitHub alert types, styled in `assets/css/blogpaper.scss`.
 - **Done when:**
   - [ ] `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION` render as distinct callouts in light and dark mode, meeting WCAG AA contrast.
-  - [ ] Callout titles come from the i18n files when they exist.
+  - [ ] Callout titles come from the i18n files, with the English text as `default` fallback (see `layouts/baseof.html`).
   - [ ] Plain blockquotes render as before.
   - [ ] The example site's style guide shows each alert.
 

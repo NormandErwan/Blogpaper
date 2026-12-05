@@ -1,6 +1,7 @@
-{{- $datetime_format := .Site.Params.datetimeFormat | default "January 2, 2006" -}}
+{{- /* time.Format, unlike the .Format method, translates month and day names */ -}}
+{{- $datetime_format := .Site.Params.datetimeFormat | default ":date_long" -}}
 {{- with .PublishDate -}}
 <time datetime="{{ .Format `2006-01-02T15:04:05Z07:00` }}" class="metadata datetime">
-  {{- .Format $datetime_format -}}
+  {{- time.Format $datetime_format . -}}
 </time>
 {{- end -}}
