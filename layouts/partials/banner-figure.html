@@ -3,7 +3,9 @@
   <a href="{{ . }}" aria-hidden="true" tabindex="-1">
   {{- end -}}
 
-  <img src="{{ .resource.RelPermalink }}" alt="{{ .alt }}" width="{{ .resource.Width }}" height="{{ .resource.Height }}"
+  {{- /* Width and Height are only available on raster images, not on SVG */ -}}
+  <img src="{{ .resource.RelPermalink }}" alt="{{ .alt }}"
+    {{- if in (slice "jpeg" "png" "gif" "webp" "tiff" "bmp") .resource.MediaType.SubType }} width="{{ .resource.Width }}" height="{{ .resource.Height }}" {{- end }}
     {{- if .page_href }} loading="lazy" decoding="async" {{- else }} fetchpriority="high" {{- end }} />
 
   {{- with .page_href -}}
