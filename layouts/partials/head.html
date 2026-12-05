@@ -16,6 +16,13 @@
 
   <link rel="canonical" href="{{ .Permalink }}">
 
+  {{- with .Site.Params.favicon }}
+  <link rel="icon" href="{{ . | absURL }}">
+  {{- end }}
+
+  {{- /* Banner image, used for social cards and structured data */ -}}
+  {{- $banner := partial "banner-resource" .Page -}}
+
   {{/* Open Graph */}}
   <meta property="og:site_name" content="{{ .Site.Title }}">
   <meta property="og:title" content="{{ with .Title }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}">
@@ -30,12 +37,21 @@
   {{- with $description }}
   <meta property="og:description" content="{{ . }}">
   {{- end }}
+  {{- with $banner }}
+  <meta property="og:image" content="{{ .Permalink }}">
+  {{- if reflect.IsMap $.Params.banner }}{{ with $.Params.banner.alt }}
+  <meta property="og:image:alt" content="{{ . }}">
+  {{- end }}{{ end }}
+  {{- end }}
 
   {{/* Twitter / X Card */}}
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="{{ if $banner }}summary_large_image{{ else }}summary{{ end }}">
   <meta name="twitter:title" content="{{ with .Title }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}">
   {{- with $description }}
   <meta name="twitter:description" content="{{ . }}">
+  {{- end }}
+  {{- with $banner }}
+  <meta name="twitter:image" content="{{ .Permalink }}">
   {{- end }}
   {{- with .Site.Params.twitterHandle }}
   <meta name="twitter:site" content="@{{ . }}">
@@ -45,16 +61,17 @@
   {{- if .IsHome -}}
   {{- $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" (.Site.BaseURL | absURL) -}}
   {{- with .Site.Params.description }}{{- $schema = merge $schema (dict "description" .) -}}{{- end }}
-  <script type="application/ld+json">{{ $schema | jsonify }}</script>
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
   {{- else if .IsPage -}}
   {{- $schema := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "url" .Permalink "datePublished" (.PublishDate.Format `2006-01-02T15:04:05Z07:00`) "dateModified" (.Lastmod.Format `2006-01-02T15:04:05Z07:00`) -}}
   {{- with .Site.Params.author }}{{- $schema = merge $schema (dict "author" (dict "@type" "Person" "name" .name)) -}}{{- end }}
   {{- with $description }}{{- $schema = merge $schema (dict "description" .) -}}{{- end }}
-  <script type="application/ld+json">{{ $schema | jsonify }}</script>
+  {{- with $banner }}{{- $schema = merge $schema (dict "image" .Permalink) -}}{{- end }}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
   {{- end }}
 
   {{- range .AlternativeOutputFormats }}
-  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title | safeHTML }}">
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
   {{- end }}
 
   {{/* Get normalize.css first */}}
