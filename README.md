@@ -177,15 +177,31 @@ cascade:
 ```
 
 Images in your content must then be published by a template: the `figure` shortcode does it, and so
-does Hugo's embedded image render hook for Markdown images (`![alt](image.jpg)`). Hugo uses this hook
-by default since 0.171.0; on older versions, enable it:
+does the theme's image render hook for Markdown images (see [Markdown images](#markdown-images)). If
+your site has its own `layouts/_markup/render-image.html`, it replaces the theme's and must publish
+the images itself.
+
+## Markdown images
+
+Markdown images (`![alt](image.jpg)`) of your page bundles or of your `assets` folder are served like
+banners: as WebP images at several widths (never upscaled), with `width`, `height` and lazy loading.
+SVG, GIF and remote images are served as is. To override an attribute, e.g. to load an image above
+the fold eagerly, use Hugo's [Markdown attributes](https://gohugo.io/content-management/markdown-attributes/):
+
+```md
+![alt](image.jpg)
+{loading="eager"}
+```
+
+They need this in your site configuration:
 
 ```yml
 markup:
   goldmark:
-    renderHooks:
-      image:
-        useEmbedded: always
+    parser:
+      wrapStandAloneImageWithinParagraph: false
+      attribute:
+        block: true
 ```
 
 ## Syntax highlighting

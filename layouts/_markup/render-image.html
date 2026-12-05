@@ -1,0 +1,39 @@
+{{- /*
+  Markdown images. Same lookup as Hugo's embedded image render hook (page resource, then global
+  resource, else the destination as is), plus the banner's responsive variants, width, height and
+  lazy loading. Attributes set in Markdown ({loading="eager"}) override these.
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $attributes := dict "loading" "lazy" "decoding" "async" -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $image := partial "image-variants" . -}}
+    {{- $src = $image.src -}}
+    {{- with $image.width -}}
+      {{- $attributes = merge $attributes (dict "width" . "height" $image.height) -}}
+    {{- end -}}
+    {{- with $image.srcset -}}
+      {{- /* Must match assets/css/blogpaper.scss: content images fill .container at most, see banner-figure */ -}}
+      {{- $attributes = merge $attributes (dict "srcset" . "sizes" "(min-width: 750px) 730px, calc(100vw - 20px)") -}}
+    {{- else -}}
+      {{- /* The original is served: keep the query and fragment of the destination */ -}}
+      {{- with $u.RawQuery -}}
+        {{- $src = printf "%s?%s" $src . -}}
+      {{- end -}}
+      {{- with $u.Fragment -}}
+        {{- $src = printf "%s#%s" $src . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attributes = merge $attributes .Attributes -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}" {{- end -}}
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k (string $v | transform.HTMLEscape) | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- /**/ -}}

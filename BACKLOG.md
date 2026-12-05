@@ -21,7 +21,8 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Tasks:**
   - [x] add-i18n-strings
   - [ ] translate-pagination-labels
-  - [ ] add-image-render-hook
+  - [x] add-image-render-hook
+  - [ ] responsive-figure-images
   - [ ] add-alert-callouts
   - [ ] add-heading-anchors
   - [ ] use-css-code-highlighting
@@ -55,15 +56,16 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] An English build renders the same pagination markup as before.
   - [ ] `hugo --minify --panicOnWarning` passes on Hugo 0.158 and the pinned version.
 
-### add-image-render-hook: Serve Markdown images as responsive images
+### responsive-figure-images: Serve figure shortcode images as responsive images
 - **Status:** ready
-- **Context:** Banners are WebP `srcset` variants (`layouts/_partials/banner-figure.html`), but images in content (`![alt](image.jpg)`) are served as is, with no `width`/`height`, lazy loading or variants. A theme image render hook (`layouts/_markup/render-image.html`) fixes this and also publishes the image, which #33's `publishResources: false` needs on Hugo < 0.171. Hugo docs: https://gohugo.io/render-hooks/images/.
-- **Next:** Read the Hugo image render hook docs, then factor the variant logic of `banner-figure.html` into a partial both can call.
+- **Context:** Markdown images and banners get WebP variants through the `image-variants` partial (#36), but images of the `figure` shortcode, Hugo's embedded one, are still served at full size with no `width`, `height` or lazy loading. The example site's style guide uses `figure` with the theme's `wide-width` and `full-width` classes, whose displayed widths differ (`--wide-width-max-width` and `100vw` in `assets/css/blogpaper.scss`), so `sizes` must depend on the class.
+- **Next:** Copy Hugo's embedded `figure` shortcode into `layouts/_shortcodes/figure.html` and serve its resource image through the `image-variants` partial.
 - **Done when:**
-  - [ ] A page-bundle image in Markdown is served as WebP variants with `srcset`, `sizes`, `width`, `height` and `loading="lazy"`.
-  - [ ] Remote images and SVG still render.
-  - [ ] The README's `publishResources` section no longer needs the `useEmbedded: always` setting, or says when it still does.
-  - [ ] The example site has a Markdown image, and `hugo --minify --panicOnWarning` passes on Hugo 0.158 and the pinned version.
+  - [ ] A page-bundle or `assets` image in `figure` is served as WebP variants with `srcset`, `sizes`, `width`, `height` and `loading="lazy"`; SVG, GIF and remote images still render.
+  - [ ] `sizes` matches the displayed width for the default, `wide-width` and `full-width` figures.
+  - [ ] Every parameter of Hugo's `figure` shortcode (caption, link, title, attr, class...) still works.
+  - [ ] With `publishResources: false`, the original of a processed image is not published.
+  - [ ] The example site's style guide shows the three figure widths, and `hugo --minify --panicOnWarning` passes on Hugo 0.158 and the pinned version.
 
 ### add-alert-callouts: Render GitHub-style alerts as callouts
 - **Status:** ready

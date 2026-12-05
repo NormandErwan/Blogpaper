@@ -1,0 +1,39 @@
+{{- /*
+  Returns the attributes of a responsive image: a dict with src, srcset, width and height.
+  Raster images get WebP variants at several widths, never upscaled; srcset is then set.
+  Other formats are served as is: SVG cannot be processed, GIF may be animated.
+  Width and height are only set on raster images, not on SVG.
+  Usage: {{ $image := partial "image-variants" $resource }}
+*/ -}}
+{{- $image := dict "src" "" "srcset" "" "width" 0 "height" 0 -}}
+{{- if in (slice "jpeg" "png" "gif" "webp" "tiff" "bmp") .MediaType.SubType -}}
+  {{- $image = merge $image (dict "width" .Width "height" .Height) -}}
+{{- end -}}
+
+{{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") .MediaType.SubType -}}
+  {{- $maxWidth := 2000 -}}
+  {{- $widths := slice -}}
+  {{- range slice 480 800 1200 1600 $maxWidth -}}
+    {{- if lt . $.Width -}}
+      {{- $widths = $widths | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if le .Width $maxWidth -}}
+    {{- $widths = $widths | append .Width -}}
+  {{- end -}}
+
+  {{- $src := "" -}}
+  {{- $candidates := slice -}}
+  {{- range $widths -}}
+    {{- $variant := $.Resize (printf "%dx webp" .) -}}
+    {{- $candidates = $candidates | append (printf "%s %dw" $variant.RelPermalink .) -}}
+    {{- if or (le . 1200) (not $src) -}}
+      {{- $src = $variant.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $image = merge $image (dict "src" $src "srcset" (delimit $candidates ", ")) -}}
+{{- else -}}
+  {{- /* Only here: calling RelPermalink publishes the original, unused when variants exist */ -}}
+  {{- $image = merge $image (dict "src" .RelPermalink) -}}
+{{- end -}}
+{{- return $image -}}
