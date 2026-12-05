@@ -1,7 +1,17 @@
-[build]
-  command = "hugo --minify"
-  publish = "public"
-
+# Netlify build of the example site, adapted from https://gohugo.io/host-and-deploy/host-on-netlify/
+# (Dart Sass variant). Set the Netlify base directory to exampleSite; the symlink serves the
+# repository root as themes/Blogpaper. Renovate keeps both versions on the latest release.
 [build.environment]
-  HUGO_VERSION = "0.128.0"
-  HUGO_EXTENDED = "true"
+  # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
+  HUGO_VERSION = "0.171.0"
+  # renovate: datasource=github-releases depName=sass/dart-sass
+  DART_SASS_VERSION = "1.108.2"
+
+[build]
+  publish = "public"
+  command = """\
+    curl -sSfL https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz | tar -xz -C ${HOME}/.local && \
+    export PATH=${HOME}/.local/dart-sass:${PATH} && \
+    mkdir -p themes && ln -sfn ../.. themes/Blogpaper && \
+    hugo --minify --baseURL ${URL} \
+    """

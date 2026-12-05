@@ -6,6 +6,12 @@ on:
       - main
   pull_request:
 
+env:
+  # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
+  HUGO_VERSION: 0.171.0
+  # renovate: datasource=github-releases depName=sass/dart-sass
+  DART_SASS_VERSION: 1.108.2
+
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
@@ -18,17 +24,19 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install Dart Sass
-        run: sudo snap install dart-sass
+        run: |
+          curl -sSfL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
       - name: Build
         working-directory: ./exampleSite
-        run: hugo --minify --themesDir ../.. --baseURL https://normanderwan.github.io/Blogpaper/
+        run: hugo --minify --panicOnWarning --themesDir ../.. --baseURL https://normanderwan.github.io/Blogpaper/
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main'

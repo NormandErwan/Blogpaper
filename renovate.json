@@ -1,6 +1,44 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "customManagers:githubActionsVersions"
+  ],
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Merge minor and patch updates once the build passes; majors wait for a human.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Bump each tool in the workflow and netlify.toml in one PR",
+      "matchDepNames": [
+        "gohugoio/hugo"
+      ],
+      "groupName": "Hugo"
+    },
+    {
+      "matchDepNames": [
+        "sass/dart-sass"
+      ],
+      "groupName": "Dart Sass"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Hugo and Dart Sass versions in netlify.toml",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)netlify\\.toml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: extractVersion=(?<extractVersion>\\S+))?\\s+[A-Z_]+_VERSION\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ]
+    }
   ]
 }

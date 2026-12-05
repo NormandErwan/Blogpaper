@@ -47,7 +47,7 @@ the next section to configure your site and add banner images on your pages.
     title: # Your site title
     baseURL: # Hostname (and path) to the root, e.g. https://bep.is/
     copyright: # Optional, will be displayed on site's footer, if this line is removed an default copyright will be generated
-    languageCode: en # The language code of your site, by default "en"
+    locale: en # The language code of your site, by default "en" (named languageCode before Hugo 0.158)
     menus:
       main: # Optional, the menu to display on top-right of your site, see https://gohugo.io/templates/menu-templates/#site-config-menus
         - name: About
