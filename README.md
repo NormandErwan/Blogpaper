@@ -125,7 +125,7 @@ the next section to configure your site and add banner images on your pages.
 
 ## Translate the theme
 
-The theme's interface strings (the skip link, the navigation label) come from its `i18n/` folder,
+The theme's interface strings (the skip link, the navigation and pagination labels) come from its `i18n/` folder,
 which ships English (`en`) and French (`fr`). Dates are translated by Hugo.
 
 For a site in another language than English, set its `locale` in your `hugo.yaml`, e.g. `locale: fr`.

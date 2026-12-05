@@ -3,3 +3,8 @@
 # the theme does not ship.
 skipToContent: Skip to content
 siteNavigation: Site navigation
+paginationFirst: First
+paginationPrevious: Previous
+paginationNext: Next
+paginationLast: Last
+paginationPage: Page {{ .Number }}
