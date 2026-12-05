@@ -75,6 +75,17 @@
   --pre-font-size: calc(0.85 * var(--font-size));
   --pre-padding: var(--container-padding);
 
+  // Alert colours meet WCAG AA (4.5:1) as text on --color-background, in light and dark mode
+  --alert-margin: 0 0 2rem 0;
+  --alert-padding: 0 0 0 var(--container-padding);
+  --alert-border-width: 0.4rem;
+  --alert__title-font-size: calc(0.9 * var(--font-size));
+  --alert--note-color: #0969da;
+  --alert--tip-color: #1a7f37;
+  --alert--important-color: #8250df;
+  --alert--warning-color: #9a6700;
+  --alert--caution-color: #d1242f;
+
   --table-text-align: left;
   --table__tr-border-bottom: 1px solid #ddd;
 
@@ -389,6 +400,40 @@ a {
     white-space: pre-wrap;
   }
 
+  // GitHub-style alerts, see layouts/_markup/render-blockquote.html
+  .alert {
+    --alert-color: var(--color-text); // Alert types the theme does not style
+    margin: var(--alert-margin);
+    padding: var(--alert-padding);
+    border-left: var(--alert-border-width) solid var(--alert-color);
+
+    &__title {
+      font-family: var(--font-family-metadata);
+      font-size: var(--alert__title-font-size);
+      font-weight: bold;
+      color: var(--alert-color);
+      margin-bottom: 0;
+
+      + * {
+        margin-top: 0;
+      }
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    @each $type in note, tip, important, warning, caution {
+      &--#{$type} {
+        --alert-color: var(--alert--#{$type}-color);
+      }
+    }
+  }
+
   table {
     width: 100%;
     text-align: var(--table-text-align);
@@ -423,6 +468,11 @@ a {
     --color-metadata-rgb: #{to-rgb(#a8a8a8)};
     --header--main-color-background: #111;
     --table__tr-border-bottom: 1px solid #444;
+    --alert--note-color: #4493f8;
+    --alert--tip-color: #3fb950;
+    --alert--important-color: #ab7df8;
+    --alert--warning-color: #d29922;
+    --alert--caution-color: #f85149;
   }
 }
 

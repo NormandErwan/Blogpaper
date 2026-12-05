@@ -125,7 +125,7 @@ the next section to configure your site and add banner images on your pages.
 
 ## Translate the theme
 
-The theme's interface strings (the skip link, the navigation and pagination labels) come from its `i18n/` folder,
+The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles) come from its `i18n/` folder,
 which ships English (`en`) and French (`fr`). Dates are translated by Hugo.
 
 For a site in another language than English, set its `locale` in your `hugo.yaml`, e.g. `locale: fr`.
@@ -206,6 +206,21 @@ markup:
 
 Images of the `figure` shortcode are served the same way; its `width`, `height` and `loading`
 parameters override the theme's values.
+
+## Alerts
+
+GitHub-style alerts render as callouts, with a colour per type in light and dark mode:
+
+```md
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+```
+
+The five GitHub types are styled: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`. Their titles
+come from the theme's i18n files (`alertNote`, `alertTip`...); text after the type replaces the title
+(`> [!TIP] My own title`). Other types render with the text colour. Change a colour with the
+`--alert--<type>-color` CSS custom properties (see [Customise banner height](#customise-banner-height)
+for how to override them).
 
 ## Syntax highlighting
 

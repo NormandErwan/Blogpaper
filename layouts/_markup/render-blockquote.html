@@ -1,0 +1,17 @@
+{{- /*
+  Blockquotes. GitHub-style alerts (> [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION]) render
+  as callouts, titled from the i18n files (alertNote...) unless the alert sets its own title
+  (> [!NOTE] Custom title). Other blockquotes render as Hugo's default does.
+*/ -}}
+{{- if eq .Type "alert" -}}
+  {{- $titles := dict "note" "Note" "tip" "Tip" "important" "Important" "warning" "Warning" "caution" "Caution" -}}
+  {{- $title := or .AlertTitle (T (printf "alert%s" (strings.FirstUpper .AlertType))) (index $titles .AlertType) (title .AlertType) -}}
+<div class="alert alert--{{ .AlertType }}" role="note">
+<p class="alert__title">{{ $title }}</p>
+{{ .Text -}}
+</div>
+{{ else -}}
+<blockquote>
+{{ .Text -}}
+</blockquote>
+{{ end -}}
