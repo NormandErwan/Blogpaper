@@ -56,7 +56,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `hugo --minify --panicOnWarning` passes on Hugo 0.158 and the pinned version.
 
 ### add-image-render-hook: Serve Markdown images as responsive images
-- **Status:** ready
+- **Status:** in progress (ccr-f7728805-4jg7j1)
 - **Context:** Banners are WebP `srcset` variants (`layouts/_partials/banner-figure.html`), but images in content (`![alt](image.jpg)`) are served as is, with no `width`/`height`, lazy loading or variants. A theme image render hook (`layouts/_markup/render-image.html`) fixes this and also publishes the image, which #33's `publishResources: false` needs on Hugo < 0.171. Hugo docs: https://gohugo.io/render-hooks/images/.
 - **Next:** Read the Hugo image render hook docs, then factor the variant logic of `banner-figure.html` into a partial both can call.
 - **Done when:**
