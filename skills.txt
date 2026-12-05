@@ -1,0 +1,6 @@
+# Installed every session by the SessionStart hook: <upstream repo> <skill>...
+# The hook also installs every skill listed in NormandErwan/Claude's own skills.txt:
+# https://github.com/NormandErwan/Claude/blob/main/skills.txt - list here only what this repo adds.
+anthropics/skills frontend-design
+vercel-labs/agent-skills web-design-guidelines
+magnus919/agent-skills hugo-theme
