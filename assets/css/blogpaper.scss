@@ -362,6 +362,7 @@ a {
 
   img {
     max-width: 100%;
+    height: auto; // Keeps the ratio of images with width and height attributes
   }
 
   // From https://css-tricks.com/full-width-containers-limited-width-parents/
