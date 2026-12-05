@@ -2,7 +2,7 @@
 {{- if not (eq .Page.Params.banner false) -}}
 
   {{/* Get 'banner' from front matter, complete with default values */}}
-  {{- $banner := dict "src" "" "caption" "" "href" "" "alt" (print "Header banner of '" .Page.Name "'") -}}
+  {{- $banner := dict "src" "" "caption" "" "href" "" "alt" "" -}}
   {{- if .Page.Params.banner -}}
     {{- $banner = merge $banner .Page.Params.banner -}}
   {{- end -}}

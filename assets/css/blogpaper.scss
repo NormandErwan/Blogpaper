@@ -47,6 +47,7 @@
   --header__banner__figcaption_padding: 0.5rem 1rem;
   --header__banner__figcaption_font-size: calc(0.7 * var(--font-size));
   --header__banner__figcaption_opacity: 0.7;
+  --header__banner__figcaption_background: rgba(0, 0, 0, 0.7);
 
   --header--main-max-width: 75rem;
   --header--main-margin-bottom: 3rem;
@@ -55,7 +56,7 @@
   --header--main-color-text: #fff;
   --header--main-color-text-rgb: #{to-rgb(#fff)};
   --header--main-color-background: #333;
-  --header--main__banner-above-background: radial-gradient(at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.4));
+  --header--main__banner-above-background: radial-gradient(at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.7));
 
   --content-max-width: 75rem;
 
@@ -99,7 +100,7 @@
 }
 
 html {
-  font-size: 10px;
+  font-size: 62.5%;
 }
 
 body {
@@ -164,6 +165,7 @@ a {
 
   img {
     width: 100%;
+    height: auto;
   }
 
   figcaption {
@@ -173,6 +175,8 @@ a {
     z-index: 1;
     padding: var(--header__banner__figcaption_padding);
     font-size: var(--header__banner__figcaption_font-size);
+    // Keeps the credit readable on light areas of a banner without an overlay (summaries)
+    background: var(--header__banner__figcaption_background);
     color: var(--header--main-color-text);
     @include set-links-color(var(--header--main-color-text-rgb), var(--color-link-underline-opacity), var(--header__banner__figcaption_opacity));
   }
