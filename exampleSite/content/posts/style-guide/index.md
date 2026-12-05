@@ -61,6 +61,28 @@ Fusce interdum ultricies ante eu ullamcorper.
 > “Creativity is allowing yourself to make mistakes. Design is knowing which ones to keep.”
 > — <cite>Scott Adams</cite>
 
+## Alerts
+
+GitHub-style alerts render as callouts, titled in the site's language.
+
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+
+> [!TIP] An alert with its own title
+> The text after the alert type replaces the default title.
+
 ## Code Blocks
 
 Code blocks, highlighted with Hugo's internal highlight shortcode. Read more how to use it on

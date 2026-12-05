@@ -8,3 +8,8 @@ paginationPrevious: Previous
 paginationNext: Next
 paginationLast: Last
 paginationPage: Page {{ .Number }}
+alertNote: Note
+alertTip: Tip
+alertImportant: Important
+alertWarning: Warning
+alertCaution: Caution
