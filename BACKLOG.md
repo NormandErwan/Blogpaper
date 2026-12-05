@@ -23,7 +23,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] translate-pagination-labels
   - [x] add-image-render-hook
   - [x] responsive-figure-images
-  - [ ] add-alert-callouts
+  - [x] add-alert-callouts
   - [ ] add-heading-anchors
   - [ ] use-css-code-highlighting
   - [ ] wrap-tables-for-mobile
@@ -47,16 +47,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ## Tasks
 
-### add-alert-callouts: Render GitHub-style alerts as callouts
-- **Status:** ready
-- **Context:** Hugo's blockquote render hook exposes `> [!NOTE]`-style alerts (`.Type == "alert"`), the syntax GitHub and Obsidian use. Archie and Blowfish offer callouts. CSS only, no JavaScript. Hugo docs: https://gohugo.io/render-hooks/blockquotes/.
-- **Next:** Add `layouts/_markup/render-blockquote.html` handling the five GitHub alert types, styled in `assets/css/blogpaper.scss`.
-- **Done when:**
-  - [ ] `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION` render as distinct callouts in light and dark mode, meeting WCAG AA contrast.
-  - [ ] Callout titles come from the i18n files, with the English text as `default` fallback (see `layouts/baseof.html`).
-  - [ ] Plain blockquotes render as before.
-  - [ ] The example site's style guide shows each alert.
-
 ### add-heading-anchors: Add anchor links to headings
 - **Status:** ready
 - **Context:** Readers cannot link to a section without reading the HTML. Hugo's heading render hook can add an anchor link, no JavaScript. Hugo docs: https://gohugo.io/render-hooks/headings/.
@@ -77,7 +67,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### wrap-tables-for-mobile: Let wide tables scroll on narrow screens
 - **Status:** ready
-- **Context:** A wide Markdown table overflows the page on mobile. Hugo's table render hook can wrap it in a scrollable container. Hugo docs: https://gohugo.io/render-hooks/tables/.
+- **Context:** A wide Markdown table overflows the page on mobile. Hugo's table render hook can wrap it in a scrollable container. The style guide page already overflows at 375 px before this task, from elements other than tables (spans, found while checking `add-alert-callouts`): find them too. Hugo docs: https://gohugo.io/render-hooks/tables/.
 - **Next:** Add `layouts/_markup/render-table.html` wrapping the table in a focusable, labelled container with `overflow-x: auto`.
 - **Done when:**
   - [ ] On a 375 px wide viewport, a wide table in the example site scrolls inside its container and the page does not scroll horizontally.
