@@ -114,6 +114,7 @@ the next section to configure your site and add banner images on your pages.
       src: <banner-filename>.jpg # Optional, the filename of the banner, by default <page-filename>.jpg or banner.jpg
       caption: # Optional, the caption of the banner
       href: # Optional, a link on the caption
+      alt: # Optional, the alternative text of the banner; empty by default as the banner is decorative
     ```
 
 ## Customise banner height
@@ -135,6 +136,18 @@ Example — taller summary cards with a minimum hero height:
   --summary__banner-max-height: 40rem;
   --header--main-min-height: 50rem;
 }
+```
+
+## Syntax highlighting
+
+Hugo does not merge a theme's `markup` configuration, so the theme cannot set the code style. Hugo's
+default style (`monokai`) does not meet the WCAG AA contrast ratio (4.5:1); add to your site
+configuration a style that does, like `github-dark` (also checked: `modus-operandi`):
+
+```yml
+markup:
+  highlight:
+    style: github-dark
 ```
 
 ## Troubleshooting / FAQ
