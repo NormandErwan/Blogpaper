@@ -144,6 +144,30 @@ Example — taller summary cards with a minimum hero height:
 }
 ```
 
+## Publish only the images in use
+
+Pages show banners as resized WebP images, and social cards (Open Graph, Twitter / X, JSON-LD) use an
+800 px wide JPEG. The original banner images are not used, but Hugo publishes every page resource by
+default. To publish only the images that templates use, add to your site configuration:
+
+```yml
+cascade:
+  - build:
+      publishResources: false
+```
+
+Images in your content must then be published by a template: the `figure` shortcode does it, and so
+does Hugo's embedded image render hook for Markdown images (`![alt](image.jpg)`). Hugo uses this hook
+by default since 0.171.0; on older versions, enable it:
+
+```yml
+markup:
+  goldmark:
+    renderHooks:
+      image:
+        useEmbedded: always
+```
+
 ## Syntax highlighting
 
 Hugo does not merge a theme's `markup` configuration, so the theme cannot set the code style. Hugo's

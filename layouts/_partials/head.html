@@ -23,6 +23,23 @@
   {{- /* Banner image, used for social cards and structured data */ -}}
   {{- $banner := partial "banner-resource" .Page -}}
 
+  {{- /*
+    Social image: an 800 px wide JPEG, above the 600 x 315 px that Facebook needs for a large
+    preview, and accepted by every social network unlike WebP. The original image is then
+    referenced nowhere, so sites setting build.publishResources to false don't publish it.
+    SVG and GIF are served as is: they cannot be processed or may be animated.
+  */ -}}
+  {{- $social := $banner -}}
+  {{- with $banner -}}
+    {{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") .MediaType.SubType -}}
+      {{- if gt .Width 800 -}}
+        {{- $social = .Resize "800x jpg" -}}
+      {{- else -}}
+        {{- $social = .Process "jpg" -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
   {{/* Open Graph */}}
   <meta property="og:site_name" content="{{ .Site.Title }}">
   <meta property="og:title" content="{{ with .Title }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}">
@@ -37,8 +54,12 @@
   {{- with $description }}
   <meta property="og:description" content="{{ . }}">
   {{- end }}
-  {{- with $banner }}
+  {{- with $social }}
   <meta property="og:image" content="{{ .Permalink }}">
+  {{- if ne .MediaType.SubType "svg" }}
+  <meta property="og:image:width" content="{{ .Width }}">
+  <meta property="og:image:height" content="{{ .Height }}">
+  {{- end }}
   {{- if reflect.IsMap $.Params.banner }}{{ with $.Params.banner.alt }}
   <meta property="og:image:alt" content="{{ . }}">
   {{- end }}{{ end }}
@@ -50,7 +71,7 @@
   {{- with $description }}
   <meta name="twitter:description" content="{{ . }}">
   {{- end }}
-  {{- with $banner }}
+  {{- with $social }}
   <meta name="twitter:image" content="{{ .Permalink }}">
   {{- end }}
   {{- with .Site.Params.twitterHandle }}
@@ -66,7 +87,7 @@
   {{- $schema := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "url" .Permalink "datePublished" (.PublishDate.Format `2006-01-02T15:04:05Z07:00`) "dateModified" (.Lastmod.Format `2006-01-02T15:04:05Z07:00`) -}}
   {{- with .Site.Params.author }}{{- $schema = merge $schema (dict "author" (dict "@type" "Person" "name" .name)) -}}{{- end }}
   {{- with $description }}{{- $schema = merge $schema (dict "description" .) -}}{{- end }}
-  {{- with $banner }}{{- $schema = merge $schema (dict "image" .Permalink) -}}{{- end }}
+  {{- with $social }}{{- $schema = merge $schema (dict "image" .Permalink) -}}{{- end }}
   <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
   {{- end }}
 
