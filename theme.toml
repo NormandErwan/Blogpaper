@@ -1,26 +1,31 @@
 name = "Blogpaper"
 license = "MIT"
-licenselink = "https://github.com/NormandErwan/Blogpaper/blob/main/LICENSE"
+licenselink = "https://github.com/NormandErwan/Blogpaper/blob/main/LICENSE.md"
 description = "A graphical newspaper like blog theme for Hugo."
-homepage = "https://normanderwan.github.io/Blogpaper"
+homepage = "https://github.com/NormandErwan/Blogpaper"
+demosite = "https://normanderwan.github.io/Blogpaper/"
 tags = [
-  "theme",
-  "hugo",
   "blog",
-  "minimalist",
-  "graphical"
+  "minimal",
+  "responsive",
+  "accessible",
+  "no-javascript",
+  "seo"
 ]
 features = [
-  "minimalist",
-  "graphical"
+  "Full-width banner images, per page or inherited from the section",
+  "Responsive WebP images with srcset",
+  "Open Graph and Twitter / X cards",
+  "JSON-LD structured data",
+  "RSS feeds",
+  "No JavaScript"
 ]
-min_version = "0.158.0"
 
 [author]
 name = "Erwan Normand"
 homepage = "https://normanderwan.fr"
 
 [original]
-name = "Start Bootstrap - Clean Blog"
+author = "Start Bootstrap"
 homepage = "https://startbootstrap.com/themes/clean-blog/"
 repo = "https://github.com/BlackrockDigital/startbootstrap-clean-blog"
