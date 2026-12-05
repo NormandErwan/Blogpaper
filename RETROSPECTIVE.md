@@ -1,1 +1,3 @@
 | 2026-12-05 | new-preference | Audit recommends a hardening measure whose ongoing human maintenance cost outweighs a very low risk (e.g. pinning actions by SHA) | Before recommending a fix, weigh its recurring maintenance cost against the risk it removes; drop it when the risk is very low | nothing | proposed | - |
+| 2026-12-05 | tool-blocked | `gh release download` uses GraphQL, refused in cloud sessions | Download public release assets with `curl -fsSL https://github.com/<owner>/<repo>/releases/download/<tag>/<asset>` | nothing | proposed | - |
+| 2026-12-05 | skill-gap | Branching from a local trunk that is stale in a fresh clone; measurements ran on old code | Branch from `origin/<trunk>` after `git fetch`, never from the local trunk | nothing | proposed | - |
