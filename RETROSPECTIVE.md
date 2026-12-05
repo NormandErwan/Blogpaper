@@ -1,0 +1,1 @@
+| 2026-12-05 | new-preference | Audit recommends a hardening measure whose ongoing human maintenance cost outweighs a very low risk (e.g. pinning actions by SHA) | Before recommending a fix, weigh its recurring maintenance cost against the risk it removes; drop it when the risk is very low | nothing | proposed | - |
