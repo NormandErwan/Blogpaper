@@ -204,6 +204,9 @@ markup:
         block: true
 ```
 
+Images of the `figure` shortcode are served the same way; its `width`, `height` and `loading`
+parameters override the theme's values.
+
 ## Syntax highlighting
 
 Hugo does not merge a theme's `markup` configuration, so the theme cannot set the code style. Hugo's

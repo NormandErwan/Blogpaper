@@ -1,0 +1,61 @@
+{{- /*
+  Hugo's embedded figure shortcode (v0.171.0), with the banner's responsive variants for page
+  resource and global resource images. The width, height and loading parameters override these.
+*/ -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+	{{- if .Get "link" -}}
+		<a href="{{ .Get "link" }}"{{ with .Get "target" }} target="{{ . }}"{{ end }}{{ with .Get "rel" }} rel="{{ . }}"{{ end }}>
+	{{- end -}}
+
+	{{- $u := urls.Parse (.Get "src") -}}
+	{{- $src := $u.String -}}
+	{{- $image := dict -}}
+	{{- if not $u.IsAbs -}}
+		{{- with or (.Page.Resources.Get $u.Path) (resources.Get $u.Path) -}}
+			{{- $image = partial "image-variants" . -}}
+			{{- $src = $image.src -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{- /* Must match assets/css/blogpaper.scss (1rem = 10px), see banner-figure */ -}}
+	{{- $classes := split (.Get "class" | default "") " " -}}
+	{{- $sizes := "(min-width: 750px) 730px, calc(100vw - 20px)" -}}
+	{{- if in $classes "full-width" -}}
+		{{- $sizes = "100vw" -}}
+	{{- else if in $classes "wide-width" -}}
+		{{- $sizes = "(min-width: 1050px) 1050px, 100vw" -}}
+	{{- end -}}
+
+	{{- /* Width and height parameters replace both intrinsic dimensions, as without this theme */ -}}
+	{{- $width := .Get "width" -}}
+	{{- $height := .Get "height" -}}
+	{{- if not (or $width $height) -}}
+		{{- $width = $image.width -}}
+		{{- $height = $image.height -}}
+	{{- end -}}
+
+	<img src="{{ $src }}"
+		{{- with $image.srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end -}}
+		{{- if or (.Get "alt") (.Get "caption") }}
+			alt="{{ with .Get "alt" }}{{ . }}{{ else }}{{ .Get "caption" | markdownify | plainify }}{{ end }}"
+		{{- end -}}
+		{{- with $width }} width="{{ . }}"{{ end -}}
+		{{- with $height }} height="{{ . }}"{{ end -}}
+		{{- with .Get "loading" | default "lazy" }} loading="{{ . }}"{{ end }} decoding="async"><!-- Closing img tag -->
+	{{- if .Get "link" }}</a>{{ end -}}
+	{{- if or (or (.Get "title") (.Get "caption")) (.Get "attr") -}}
+		<figcaption>
+			{{ with (.Get "title") -}}
+				<h4>{{ . }}</h4>
+			{{- end -}}
+			{{- if or (.Get "caption") (.Get "attr") -}}<p>
+					{{- .Get "caption" | markdownify -}}
+					{{- with .Get "attrlink" }}
+						<a href="{{ . }}">
+					{{- end -}}
+					{{- .Get "attr" | markdownify -}}
+					{{- if .Get "attrlink" }}</a>{{ end }}</p>
+			{{- end }}
+		</figcaption>
+	{{- end }}
+</figure>
