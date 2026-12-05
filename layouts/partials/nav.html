@@ -16,7 +16,7 @@
       {{- range . }}
         <li class="inline-list__item">
           {{- .Pre -}}
-          <a href="{{ .URL }}" title="{{ .Title }}"{{- if $currentPage.IsMenuCurrent "main" . }} aria-current="page"{{- end -}}>{{ .Name }}</a>
+          <a href="{{ .URL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{- if $currentPage.IsMenuCurrent "main" . }} aria-current="page"{{- end -}}>{{ .Name }}</a>
           {{- .Post -}}
         </li>
       {{- end }}

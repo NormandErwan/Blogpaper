@@ -39,10 +39,13 @@
 
 <figure class="banner">
   {{- with .page_href -}}
-  <a href="{{ . }}">
+  <a href="{{ . }}" aria-hidden="true" tabindex="-1">
   {{- end -}}
 
-  <img src="{{ $src }}" {{- with $srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }} alt="{{ .alt }}" loading="lazy" decoding="async" />
+  {{- /* Width and Height are only available on raster images, not on SVG */ -}}
+  <img src="{{ $src }}" {{- with $srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }} alt="{{ .alt }}"
+    {{- if in (slice "jpeg" "png" "gif" "webp" "tiff" "bmp") .resource.MediaType.SubType }} width="{{ .resource.Width }}" height="{{ .resource.Height }}" {{- end }}
+    {{- if .page_href }} loading="lazy" decoding="async" {{- else }} fetchpriority="high" {{- end }} />
 
   {{- with .page_href -}}
   </a>

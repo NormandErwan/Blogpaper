@@ -1,0 +1,37 @@
+{{/*
+  Returns the banner image resource of a page, or nil if there is none.
+  Same lookup order as the `banner` partial. Usage: {{ partial "banner-resource" .Page }}
+*/}}
+{{- $page := . -}}
+{{- $resource := false -}}
+{{- if not (eq $page.Params.banner false) -}}
+  {{- $src := "" -}}
+  {{- if reflect.IsMap $page.Params.banner -}}
+    {{- $src = $page.Params.banner.src | default "" -}}
+  {{- end -}}
+
+  {{/* Page resource named in the front matter */}}
+  {{- with $page.Resources.GetMatch $src -}}
+    {{- $resource = . -}}
+  {{- end -}}
+
+  {{/* Resource next to the page with the same base filename */}}
+  {{- if and (not $resource) $page.File $page.Parent -}}
+    {{- with $page.Parent.Resources.GetMatch (printf "%s.*" $page.File.BaseFileName) -}}
+      {{- $resource = . -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{/* Default banner resource */}}
+  {{- if not $resource -}}
+    {{- with $page.Resources.GetMatch ($page.Site.Params.banner | default "banner.*") -}}
+      {{- $resource = . -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{/* Parent banner as fallback */}}
+  {{- if and (not $resource) $page.Parent -}}
+    {{- $resource = partial "banner-resource" $page.Parent -}}
+  {{- end -}}
+{{- end -}}
+{{- return $resource -}}

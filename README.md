@@ -57,10 +57,16 @@ the next section to configure your site and add banner images on your pages.
       subtitleLength: 25 # The number of words on the subtitle of a page
       author:
         name: # Your name
+      navHome: # Optional, the label of the home link in the navigation bar, by default the site title
+      twitterHandle: # Optional, your Twitter / X handle without the @, used for the twitter:site meta tag
+      datetimeFormat: January 2, 2006 # Optional, the date format of the pages, a Go layout (this is a theme param, not a Hugo setting)
+      favicon: # Optional, the path of your favicon relative to the site root, e.g. favicon.svg (put the file in your static folder), kept under baseURL when it has a path
+    enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
 
-    See <https://gohugo.io/getting-started/configuration/> for more configuration settings (such as `datetimeFormat`,
-    `mainSections` or `pagination.pagerSize`).
+    This theme requires Hugo extended 0.158.0 or later.
+    See <https://gohugo.io/getting-started/configuration/> for more configuration settings (such as `mainSections` or
+    `pagination.pagerSize`).
     See also how to configure [post summaries](https://gohugo.io/content-management/summaries/) on the homepage.
 
     Every page can have a subtitle, displayed bellow the title on the header of the page.
@@ -114,6 +120,7 @@ the next section to configure your site and add banner images on your pages.
       src: <banner-filename>.jpg # Optional, the filename of the banner, by default <page-filename>.jpg or banner.jpg
       caption: # Optional, the caption of the banner
       href: # Optional, a link on the caption
+      alt: # Optional, the alternative text of the banner; empty by default as the banner is decorative
     ```
 
 ## Customise banner height
@@ -135,6 +142,18 @@ Example — taller summary cards with a minimum hero height:
   --summary__banner-max-height: 40rem;
   --header--main-min-height: 50rem;
 }
+```
+
+## Syntax highlighting
+
+Hugo does not merge a theme's `markup` configuration, so the theme cannot set the code style. Hugo's
+default style (`monokai`) does not meet the WCAG AA contrast ratio (4.5:1); add to your site
+configuration a style that does, like `github-dark` (also checked: `modus-operandi`):
+
+```yml
+markup:
+  highlight:
+    style: github-dark
 ```
 
 ## Troubleshooting / FAQ
