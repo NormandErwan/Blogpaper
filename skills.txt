@@ -3,3 +3,4 @@
 # https://github.com/NormandErwan/Claude/blob/main/skills.txt - list here only what this repo adds.
 anthropics/skills frontend-design
 vercel-labs/agent-skills web-design-guidelines
+magnus919/agent-skills hugo-theme
