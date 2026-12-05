@@ -3,6 +3,10 @@ locale: en
 title: Blogpaper
 enableRobotsTXT: true
 
+# Fewer posts per page than Hugo's default (10), so the demo shows the pagination.
+pagination:
+  pagerSize: 3
+
 # Publish only the page resources that templates use: the banners' resized variants and the
 # images of the figure shortcodes, not the original banner images.
 cascade:
