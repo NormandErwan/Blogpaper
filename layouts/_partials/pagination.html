@@ -1,0 +1,158 @@
+{{- /*
+  Hugo's embedded pagination template (v0.171.0), with its aria-labels translated through the i18n
+  files. Called by the list partial; sites can also call it with Hugo's "format" parameter.
+*/ -}}
+{{- $validFormats := slice "default" "terse" }}
+
+{{- $msg1 := "When passing a map to the internal pagination template, one of the elements must be named 'page', and it must be set to the context of the current page." }}
+{{- $msg2 := "The 'format' specified in the map passed to the internal pagination template is invalid. Valid choices are: %s." }}
+
+{{- $page := . }}
+{{- $format := "default" }}
+
+{{- if reflect.IsMap . }}
+	{{- with .page }}
+		{{- $page = . }}
+	{{- else }}
+		{{- errorf $msg1 }}
+	{{- end }}
+	{{- with .format }}
+		{{- $format = lower . }}
+	{{- end }}
+{{- end }}
+
+{{- if in $validFormats $format }}
+	{{- if gt $page.Paginator.TotalPages 1 }}
+		<ul class="pagination pagination-{{ $format }}">
+			{{- partial (printf "inline/blogpaper-pagination/%s.html" $format) $page }}
+		</ul>
+	{{- end }}
+{{- else }}
+	{{- errorf $msg2 (delimit $validFormats ", ") }}
+{{- end -}}
+
+{{/* Format: default
+{{/* --------------------------------------------------------------------- */}}
+{{- define "_partials/inline/blogpaper-pagination/default.html" }}
+{{- with .Paginator }}
+	{{- $currentPageNumber := .PageNumber }}
+
+	{{- with .First }}
+		{{- if ne $currentPageNumber .PageNumber }}
+			<li class="page-item">
+				<a href="{{ .URL }}" aria-label="{{ T "paginationFirst" | default "First" }}" class="page-link" role="button"><span aria-hidden="true">&laquo;&laquo;</span></a>
+			</li>
+		{{- else }}
+			<li class="page-item disabled">
+				<a aria-disabled="true" aria-label="{{ T "paginationFirst" | default "First" }}" class="page-link" role="button" tabindex="-1"><span aria-hidden="true">&laquo;&laquo;</span></a>
+			</li>
+		{{- end }}
+	{{- end }}
+
+	{{- with .Prev }}
+		<li class="page-item">
+			<a href="{{ .URL }}" aria-label="{{ T "paginationPrevious" | default "Previous" }}" class="page-link" role="button"><span aria-hidden="true">&laquo;</span></a>
+		</li>
+	{{- else }}
+		<li class="page-item disabled">
+			<a aria-disabled="true" aria-label="{{ T "paginationPrevious" | default "Previous" }}" class="page-link" role="button" tabindex="-1"><span aria-hidden="true">&laquo;</span></a>
+		</li>
+	{{- end }}
+
+	{{- $slots := 5 }}
+	{{- $start := math.Max 1 (sub .PageNumber (math.Floor (div $slots 2))) }}
+	{{- $end := math.Min .TotalPages (sub (add $start $slots) 1) }}
+	{{- if lt (add (sub $end $start) 1) $slots }}
+		{{- $start = math.Max 1 (add (sub $end $slots) 1) }}
+	{{- end }}
+
+	{{- range $k := seq $start $end }}
+		{{- if eq $.Paginator.PageNumber $k }}
+			<li class="page-item active">
+				<a aria-current="page" aria-label="{{ T "paginationPage" (dict "Number" $k) | default (printf "Page %d" $k) }}" class="page-link" role="button">{{ $k }}</a>
+			</li>
+		{{- else }}
+			<li class="page-item">
+				<a href="{{ (index $.Paginator.Pagers (sub $k 1)).URL }}" aria-label="{{ T "paginationPage" (dict "Number" $k) | default (printf "Page %d" $k) }}" class="page-link" role="button">{{ $k }}</a>
+			</li>
+		{{- end }}
+	{{- end }}
+
+	{{- with .Next }}
+		<li class="page-item">
+			<a href="{{ .URL }}" aria-label="{{ T "paginationNext" | default "Next" }}" class="page-link" role="button"><span aria-hidden="true">&raquo;</span></a>
+		</li>
+	{{- else }}
+		<li class="page-item disabled">
+			<a aria-disabled="true" aria-label="{{ T "paginationNext" | default "Next" }}" class="page-link" role="button" tabindex="-1"><span aria-hidden="true">&raquo;</span></a>
+		</li>
+	{{- end }}
+
+	{{- with .Last }}
+		{{- if ne $currentPageNumber .PageNumber }}
+			<li class="page-item">
+				<a href="{{ .URL }}" aria-label="{{ T "paginationLast" | default "Last" }}" class="page-link" role="button"><span aria-hidden="true">&raquo;&raquo;</span></a>
+			</li>
+		{{- else }}
+			<li class="page-item disabled">
+				<a aria-disabled="true" aria-label="{{ T "paginationLast" | default "Last" }}" class="page-link" role="button" tabindex="-1"><span aria-hidden="true">&raquo;&raquo;</span></a>
+			</li>
+		{{- end }}
+	{{- end }}
+{{- end }}
+{{- end -}}
+
+{{/* Format: terse
+{{/* --------------------------------------------------------------------- */}}
+{{- define "_partials/inline/blogpaper-pagination/terse.html" }}
+{{- with .Paginator }}
+	{{- $currentPageNumber := .PageNumber }}
+
+	{{- with .First }}
+		{{- if ne $currentPageNumber .PageNumber }}
+			<li class="page-item">
+				<a href="{{ .URL }}" aria-label="{{ T "paginationFirst" | default "First" }}" class="page-link" role="button"><span aria-hidden="true">&laquo;&laquo;</span></a>
+			</li>
+		{{- end }}
+	{{- end }}
+
+	{{- with .Prev }}
+		<li class="page-item">
+			<a href="{{ .URL }}" aria-label="{{ T "paginationPrevious" | default "Previous" }}" class="page-link" role="button"><span aria-hidden="true">&laquo;</span></a>
+		</li>
+	{{- end }}
+
+	{{- $slots := 3 }}
+	{{- $start := math.Max 1 (sub .PageNumber (math.Floor (div $slots 2))) }}
+	{{- $end := math.Min .TotalPages (sub (add $start $slots) 1) }}
+	{{- if lt (add (sub $end $start) 1) $slots }}
+		{{- $start = math.Max 1 (add (sub $end $slots) 1) }}
+	{{- end }}
+
+	{{- range $k := seq $start $end }}
+		{{- if eq $.Paginator.PageNumber $k }}
+			<li class="page-item active">
+				<a aria-current="page" aria-label="{{ T "paginationPage" (dict "Number" $k) | default (printf "Page %d" $k) }}" class="page-link" role="button">{{ $k }}</a>
+			</li>
+		{{- else }}
+			<li class="page-item">
+				<a href="{{ (index $.Paginator.Pagers (sub $k 1)).URL }}" aria-label="{{ T "paginationPage" (dict "Number" $k) | default (printf "Page %d" $k) }}" class="page-link" role="button">{{ $k }}</a>
+			</li>
+		{{- end }}
+	{{- end }}
+
+	{{- with .Next }}
+		<li class="page-item">
+			<a href="{{ .URL }}" aria-label="{{ T "paginationNext" | default "Next" }}" class="page-link" role="button"><span aria-hidden="true">&raquo;</span></a>
+		</li>
+	{{- end }}
+
+	{{- with .Last }}
+		{{- if ne $currentPageNumber .PageNumber }}
+			<li class="page-item">
+				<a href="{{ .URL }}" aria-label="{{ T "paginationLast" | default "Last" }}" class="page-link" role="button"><span aria-hidden="true">&raquo;&raquo;</span></a>
+			</li>
+		{{- end }}
+	{{- end }}
+{{- end }}
+{{- end -}}

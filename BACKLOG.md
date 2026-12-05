@@ -20,7 +20,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] The theme still ships no JavaScript, except opt-in features whose task says otherwise.
 - **Tasks:**
   - [x] add-i18n-strings
-  - [ ] translate-pagination-labels
+  - [x] translate-pagination-labels
   - [x] add-image-render-hook
   - [ ] responsive-figure-images
   - [ ] add-alert-callouts
@@ -46,15 +46,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### translate-pagination-labels: Translate the pagination labels
-- **Status:** ready
-- **Context:** `layouts/_partials/list.html` calls `pagination.html`, which the theme does not ship, so Hugo's embedded template renders it with English `aria-label`s (`First`, `Previous`, `Next`, `Last`, `Page N`; https://github.com/gohugoio/hugo/blob/v0.171.0/tpl/tplimpl/embedded/templates/_partials/pagination.html). The example site has a single page of posts, so its build never shows them. Strings follow the `add-i18n-strings` convention: `T "key" | default "English"`, keys in `i18n/en.yaml` and `i18n/fr.yaml`.
-- **Next:** Copy Hugo's embedded pagination template into `layouts/_partials/pagination.html` and route its labels through `T`.
-- **Done when:**
-  - [ ] With `pagination.pagerSize: 2` on the example site, a French build renders French pagination labels.
-  - [ ] An English build renders the same pagination markup as before.
-  - [ ] `hugo --minify --panicOnWarning` passes on Hugo 0.158 and the pinned version.
 
 ### responsive-figure-images: Serve figure shortcode images as responsive images
 - **Status:** ready

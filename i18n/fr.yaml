@@ -1,2 +1,7 @@
 skipToContent: Aller au contenu
 siteNavigation: Navigation du site
+paginationFirst: Première page
+paginationPrevious: Page précédente
+paginationNext: Page suivante
+paginationLast: Dernière page
+paginationPage: Page {{ .Number }}
