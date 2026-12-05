@@ -13,11 +13,11 @@ BEFORE any response, plan or action:
 
 ## Project
 
-Blogpaper is a Hugo theme (Hugo extended + Dart Sass). Build the example site to check a change:
+Blogpaper is a Hugo theme (Hugo extended + Dart Sass, versions pinned in the workflow's `env`). Build the example site to check a change:
 
 ```bash
 cd exampleSite
-hugo --themesDir ../..
+hugo --panicOnWarning --themesDir ../..
 ```
 
 CI (`.github/workflows/gh-pages.yml`) runs the same build on every PR and deploys `main` to GitHub Pages.
