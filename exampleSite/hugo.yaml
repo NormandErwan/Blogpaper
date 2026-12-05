@@ -1,6 +1,7 @@
 baseURL: https://example.com
 locale: en
 title: Blogpaper
+enableRobotsTXT: true
 theme: Blogpaper
 
 markup:
@@ -9,6 +10,7 @@ markup:
       unsafe: true
 
 params:
+  favicon: favicon.svg
   description: Example site for the Hugo's Blogpaper theme
   author:
     name: Erwan Normand

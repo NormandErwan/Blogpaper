@@ -1,5 +1,5 @@
 <!doctype html>
-<html {{ with .Site.Language.Lang -}} lang="{{ . }}" {{- end }}>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
 {{ partial "head" . }}
 <body>
   <a class="skip-to-content" href="#main">Skip to content</a>
