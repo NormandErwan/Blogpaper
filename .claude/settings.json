@@ -1,6 +1,21 @@
 {
   "permissions": {
-    "deny": ["mcp__claude-artifacts"],
+    "deny": [
+      "mcp__claude-artifacts",
+      "mcp__claude-code-remote__create_environment",
+      "mcp__claude-code-remote__update_environment",
+      "mcp__claude-code-remote__switch_environment",
+      "mcp__claude-code-remote__create_trigger",
+      "mcp__claude-code-remote__update_trigger",
+      "mcp__claude-code-remote__fire_trigger",
+      "mcp__claude-code-remote__get_trigger",
+      "mcp__claude-code-remote__list_triggers",
+      "mcp__claude-code-remote__list_computer_folders",
+      "mcp__claude-code-remote__request_computer_folder",
+      "mcp__Claude_Docs",
+      "mcp__PubMed",
+      "mcp__Microsoft_Learn"
+    ],
     "allow": ["Bash(git add *)", "Bash(git switch -c *)", "Bash(git checkout -b *)", "Bash(git commit *)", "Bash(git push *)"],
     "ask": ["Bash(git push *--force*)", "Bash(git push -f *)", "Bash(git push * -f)", "Bash(git push * -f *)"]
   },
