@@ -35,7 +35,10 @@ CI (`.github/workflows/gh-pages.yml`) runs the same build on every PR and deploy
 - New user-visible string -> a key in every `i18n/*.yaml`, read with `{{ T "key" | default "English text" }}`.
 - No JavaScript in the theme. A feature that needs it -> ask first.
 - Templates use Hugo's current names (`_partials`, `_shortcodes`, `_markup`, `home.html`, `page.html`); copied embedded templates name the Hugo version they come from in a comment.
-- Writing or editing docs (README, comments, PR bodies, `BACKLOG.md`) -> follow `write-documents`. Give only what the reader needs to use the theme: no history, no idea said twice, no mechanism the reader does not act on.
+- Writing or editing docs (README, comments, PR bodies, `BACKLOG.md`) -> follow `write-documents`:
+  - Give only what the reader needs to use the theme: no history, no idea said twice, no mechanism the reader does not act on.
+  - One user action per step or sentence; keep step-by-step instructions as steps.
+  - Shorten only the text the task touches; leave the owner's other text as written.
 - New or changed feature -> update its `README.md` section, its demo in `exampleSite/`, and `theme.toml` `features` when it is a headline feature.
 - Raising the minimum Hugo version -> change `hugo.toml` `[module.hugoVersion]` and say why in the PR.
 - Colour choices meet WCAG AA contrast.
