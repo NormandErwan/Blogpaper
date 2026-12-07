@@ -95,14 +95,14 @@
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
   {{- end }}
 
-  {{/* Get normalize.css first */}}
-  {{- $normalize_css_filepath := "css/normalize.css/normalize.css" -}}
-  {{- $css_files := slice (resources.Get $normalize_css_filepath) -}}
+  {{/* Get normalize.css first. Compare resources by the .Name Hugo gives them, whose format varies by version */}}
+  {{- $normalize_css := resources.Get "css/normalize.css/normalize.css" -}}
+  {{- $css_files := slice $normalize_css -}}
 
   {{/* Parse SCSS files */}}
-  {{- $blogpaper_scss_filepath := "css/blogpaper.scss" -}}
-  {{- $scss_files := slice (resources.Get $blogpaper_scss_filepath) -}}
-  {{- $scss_files := $scss_files | append (where (resources.Match "**.scss") ".Name" "!=" $blogpaper_scss_filepath) -}}
+  {{- $blogpaper_scss := resources.Get "css/blogpaper.scss" -}}
+  {{- $scss_files := slice $blogpaper_scss -}}
+  {{- $scss_files := $scss_files | append (where (resources.Match "**.scss") ".Name" "!=" $blogpaper_scss.Name) -}}
 
   {{- range $scss_files -}}
     {{- $css := . | resources.ExecuteAsTemplate .Name . | css.Sass (dict "outputStyle" "compressed" "transpiler" "dartsass") -}}
@@ -110,7 +110,7 @@
   {{- end -}}
 
   {{/* Add custom CSS files */}}
-  {{- $custom_css := where (resources.Match "**.css") ".Name" "!=" $normalize_css_filepath -}}
+  {{- $custom_css := where (resources.Match "**.css") ".Name" "!=" $normalize_css.Name -}}
   {{- $css_files = $css_files | append $custom_css -}}
 
   {{/* Concat and link CSS files */}}
