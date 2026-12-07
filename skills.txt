@@ -4,3 +4,4 @@
 anthropics/skills frontend-design
 vercel-labs/agent-skills web-design-guidelines
 magnus919/agent-skills hugo-theme
+addyosmani/agent-skills accessibility-engineering
