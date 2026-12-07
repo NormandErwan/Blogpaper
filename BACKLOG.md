@@ -24,7 +24,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] add-image-render-hook
   - [x] responsive-figure-images
   - [x] add-alert-callouts
-  - [ ] add-heading-anchors
+  - [x] add-heading-anchors
   - [ ] use-css-code-highlighting
   - [ ] wrap-tables-for-mobile
   - [ ] add-reading-time
@@ -46,15 +46,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### add-heading-anchors: Add anchor links to headings
-- **Status:** ready
-- **Context:** Readers cannot link to a section without reading the HTML. Hugo's heading render hook can add an anchor link, no JavaScript. Hugo docs: https://gohugo.io/render-hooks/headings/.
-- **Next:** Add `layouts/_markup/render-heading.html` with an accessible anchor link (visible on hover and focus).
-- **Done when:**
-  - [ ] Each content heading has a link to its own `id`, reachable by keyboard and named for screen readers.
-  - [ ] Heading text and ids are unchanged.
-  - [ ] `hugo --minify --panicOnWarning` passes.
 
 ### use-css-code-highlighting: Make code highlighting follow the dark mode
 - **Status:** ready

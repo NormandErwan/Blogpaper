@@ -450,6 +450,29 @@ a {
   }
 }
 
+/* Heading anchors, see layouts/_markup/render-heading.html */
+
+.heading-anchor {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none;
+
+  &::after {
+    content: "#";
+    content: "#" / ""; // Kept out of the link's accessible name where supported
+    margin-left: 0.3em;
+    color: var(--color-metadata);
+    opacity: 0;
+    transition: opacity var(--transition-duration) var(--transition-easing);
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  :is(h1, h2, h3, h4, h5, h6):hover > &::after {
+    opacity: 1;
+  }
+}
+
 /* Footer */
 
 .footer--main {
@@ -500,6 +523,14 @@ a {
     color: inherit;
     border-bottom: none;
     text-decoration: underline;
+  }
+
+  .heading-anchor {
+    text-decoration: none;
+
+    &::after {
+      display: none;
+    }
   }
 }
 

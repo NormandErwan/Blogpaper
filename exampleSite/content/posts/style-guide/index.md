@@ -43,6 +43,8 @@ A Markdown image (`![alt](image.jpg)`) is served as responsive WebP images, load
 
 ## This is an H2
 
+Each heading links to itself: hover or focus it to see the `#` mark, then copy the link to share the section.
+
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam rhoncus enim ut tortor feugiat pulvinar. Nam ac mauris
 gravida, porttitor augue ut, ultrices quam. Sed at mollis arcu, ac egestas tellus.
 
@@ -55,6 +57,10 @@ sapien. Etiam dolor elit, dictum eleifend velit a, pulvinar imperdiet ex.
 
 Phasellus sollicitudin, metus nec interdum pellentesque, nunc est ultricies nisl, eu egestas ipsum magna eu purus.
 Fusce interdum ultricies ante eu ullamcorper.
+
+### A heading with a [link](https://gohugo.io/render-hooks/headings/)
+
+A heading whose text holds a link gets a separate `#` link, since links cannot nest.
 
 ## Quoting
 

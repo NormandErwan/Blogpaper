@@ -1,0 +1,21 @@
+{{- /*
+  Markdown headings. The heading text links to the heading's own id, so a reader can copy a link
+  to the section; a "#" mark shows on hover and focus (assets/css/blogpaper.scss). Links cannot
+  nest: a heading whose text holds a link gets a separate "#" link instead, named from the i18n
+  files (headingAnchor). The href is absolute, so it also works in summaries and feeds.
+*/ -}}
+{{- $href := printf "%s#%s" .Page.Permalink .Anchor -}}
+<h{{ .Level }} id="{{ .Anchor }}"
+  {{- range $k, $v := .Attributes -}}
+    {{- if and $v (ne $k "id") -}}
+      {{- printf " %s=%q" $k (string $v | transform.HTMLEscape) | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- if strings.Contains (string .Text) "<a " -}}
+  {{- $label := T "headingAnchor" (dict "Heading" .PlainText) | default (printf "Link to section %s" .PlainText) -}}
+  {{- .Text }} <a class="heading-anchor heading-anchor--mark" href="{{ $href }}" aria-label="{{ $label }}"></a>
+{{- else -}}
+  <a class="heading-anchor" href="{{ $href }}">{{ .Text }}</a>
+{{- end -}}
+</h{{ .Level }}>
+{{- /**/ -}}

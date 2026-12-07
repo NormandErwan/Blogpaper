@@ -18,6 +18,7 @@ features = [
   "Open Graph and Twitter / X cards",
   "JSON-LD structured data",
   "RSS feeds",
+  "Heading anchor links",
   "No JavaScript"
 ]
 
