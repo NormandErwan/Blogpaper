@@ -2,3 +2,4 @@
 | 2026-12-05 | tool-blocked | `gh release download` uses GraphQL, refused in cloud sessions | Download public release assets with `curl -fsSL https://github.com/<owner>/<repo>/releases/download/<tag>/<asset>` | nothing | proposed | - |
 | 2026-12-05 | skill-gap | Branching from a local trunk that is stale in a fresh clone; measurements ran on old code | Branch from `origin/<trunk>` after `git fetch`, never from the local trunk | nothing | proposed | - |
 | 2026-12-06 | new-preference | A handoff file name carries no date, so files from several sessions cannot be told apart or sorted | `handoff` skill: name the file `YYYY-MM-DD-<topic>.md` | nothing | proposed | - |
+| 2026-12-07 | fact-corrected | A contrast check measured each colour against the container background, ignoring the element's own background, and rejected a valid option | Contrast checks compute each foreground against its nearest own background (element, then ancestors) | nothing | proposed | - |

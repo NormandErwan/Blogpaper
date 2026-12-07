@@ -1,4 +1,5 @@
 @use "sass:color";
+@use "sass:meta";
 
 @function to-rgb($hex) {
   @return color.channel($hex, "red", $space: rgb), color.channel($hex, "green", $space: rgb), color.channel($hex, "blue", $space: rgb);
@@ -74,6 +75,7 @@
 
   --pre-font-size: calc(0.85 * var(--font-size));
   --pre-padding: var(--container-padding);
+  --pre-border: 1px solid rgba(var(--color-text-rgb), 0.2); // Outlines code on a background like the page's
 
   // Alert colours meet WCAG AA (4.5:1) as text on --color-background, in light and dark mode
   --alert-margin: 0 0 2rem 0;
@@ -397,6 +399,8 @@ a {
   pre {
     padding: var(--pre-padding);
     font-size: var(--pre-font-size);
+    border: var(--pre-border);
+    border-radius: var(--border-radius);
     white-space: pre-wrap;
   }
 
@@ -448,6 +452,16 @@ a {
   ol p {
     margin: 0;
   }
+}
+
+/* Code highlighting, when a site sets markup.highlight.noClasses: false */
+
+@media not all and (prefers-color-scheme: dark) {
+  @include meta.load-css("chroma-light");
+}
+
+@media (prefers-color-scheme: dark) {
+  @include meta.load-css("chroma-dark");
 }
 
 /* Heading anchors, see layouts/_markup/render-heading.html */
