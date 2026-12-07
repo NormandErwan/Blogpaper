@@ -2,3 +2,4 @@
 | 2026-12-05 | tool-blocked | `gh release download` uses GraphQL, refused in cloud sessions | Download public release assets with `curl -fsSL https://github.com/<owner>/<repo>/releases/download/<tag>/<asset>` | nothing | proposed | - |
 | 2026-12-05 | skill-gap | Branching from a local trunk that is stale in a fresh clone; measurements ran on old code | Branch from `origin/<trunk>` after `git fetch`, never from the local trunk | nothing | proposed | - |
 | 2026-12-06 | new-preference | A handoff file name carries no date, so files from several sessions cannot be told apart or sorted | `handoff` skill: name the file `YYYY-MM-DD-<topic>.md` | nothing | proposed | - |
+| 2026-12-07 | new-preference | Docs written at full length when the owner wants them reduced to what the reader needs | Rule in the project CLAUDE.md: docs follow `write-documents`, only what the reader needs (done in PR #42) | nothing | proposed | - |
