@@ -102,7 +102,12 @@
   {{/* Parse SCSS files */}}
   {{- $blogpaper_scss := resources.Get "css/blogpaper.scss" -}}
   {{- $scss_files := slice $blogpaper_scss -}}
-  {{- $scss_files := $scss_files | append (where (resources.Match "**.scss") ".Name" "!=" $blogpaper_scss.Name) -}}
+  {{- range resources.Match "**.scss" -}}
+    {{- /* Sass partials (_name.scss) are loaded by another file, not compiled alone */ -}}
+    {{- if and (ne .Name $blogpaper_scss.Name) (not (strings.HasPrefix (path.Base .Name) "_")) -}}
+      {{- $scss_files = $scss_files | append . -}}
+    {{- end -}}
+  {{- end -}}
 
   {{- range $scss_files -}}
     {{- $css := . | resources.ExecuteAsTemplate .Name . | css.Sass (dict "outputStyle" "compressed" "transpiler" "dartsass") -}}

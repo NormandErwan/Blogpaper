@@ -25,7 +25,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] responsive-figure-images
   - [x] add-alert-callouts
   - [x] add-heading-anchors
-  - [ ] use-css-code-highlighting
+  - [x] use-css-code-highlighting
   - [ ] wrap-tables-for-mobile
   - [ ] add-reading-time
   - [ ] add-prev-next-links
@@ -46,15 +46,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### use-css-code-highlighting: Make code highlighting follow the dark mode
-- **Status:** ready
-- **Context:** Hugo writes highlight colours inline, so the theme's `prefers-color-scheme` dark mode cannot change them: the example site uses `github-dark` in both modes (README "Syntax highlighting" section). With `markup.highlight.noClasses: false`, the theme can ship a light and a dark Chroma stylesheet. A theme cannot set `markup`, so sites must set the option themselves.
-- **Next:** Generate light and dark stylesheets with `hugo gen chromastyles`, pick styles that meet WCAG AA, and load them in `assets/css/blogpaper.scss` under `prefers-color-scheme`.
-- **Done when:**
-  - [ ] With `noClasses: false`, code blocks switch between a light and a dark style with the system setting.
-  - [ ] Both styles meet WCAG AA contrast (4.5:1).
-  - [ ] The README's syntax highlighting section is updated, and the example site uses the new setting.
 
 ### wrap-tables-for-mobile: Let wide tables scroll on narrow screens
 - **Status:** ready
