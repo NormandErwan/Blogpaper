@@ -1,62 +1,80 @@
 // Code highlighting colours of the light colour scheme, loaded by blogpaper.scss. Every token meets
 // WCAG AA contrast (4.5:1) on the code and highlighted-line backgrounds. Regenerate with:
-// hugo gen chromastyles --style=modus-operandi --omitClassComments --lineNumbersTableStyle "#666" --lineNumbersInlineStyle "#666" --highlightStyle "bg:#ebebeb"
+// hugo gen chromastyles --style=github --omitClassComments --lineNumbersTableStyle "#59636e" --lineNumbersInlineStyle "#59636e" --highlightStyle "bg:#eaeef2"
 
-.bg { color:#000;background-color:#fff; }
-.chroma { color:#000;background-color:#fff;-webkit-text-size-adjust:none; }
+.bg { background-color:#f7f7f7; }
+.chroma { background-color:#f7f7f7;-webkit-text-size-adjust:none; }
+.chroma .err { color:#f6f8fa;background-color:#82071e }
 .chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
 .chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
 .chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
-.chroma .hl { background-color:#ebebeb }
-.chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#666 }
-.chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#666 }
+.chroma .hl { background-color:#eaeef2 }
+.chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#59636e }
+.chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#59636e }
 .chroma .line { display:flex; }
-.chroma .k { color:#5317ac }
-.chroma .kc { color:#0000c0 }
-.chroma .kd { color:#5317ac }
-.chroma .kn { color:#5317ac }
-.chroma .kp { color:#5317ac }
-.chroma .kr { color:#5317ac }
-.chroma .kt { color:#005a5f }
-.chroma .nb { color:#8f0075 }
-.chroma .bp { color:#8f0075 }
-.chroma .nv { color:#00538b }
-.chroma .vc { color:#00538b }
-.chroma .vg { color:#00538b }
-.chroma .vi { color:#00538b }
-.chroma .vm { color:#00538b }
-.chroma .nf { color:#721045 }
-.chroma .fm { color:#721045 }
-.chroma .l { color:#0000c0 }
-.chroma .ld { color:#0000c0 }
-.chroma .s { color:#2544bb }
-.chroma .sa { color:#2544bb }
-.chroma .sb { color:#2544bb }
-.chroma .sc { color:#2544bb }
-.chroma .dl { color:#2544bb }
-.chroma .sd { color:#2544bb }
-.chroma .s2 { color:#2544bb }
-.chroma .se { color:#2544bb }
-.chroma .sh { color:#2544bb }
-.chroma .si { color:#2544bb }
-.chroma .sx { color:#2544bb }
-.chroma .sr { color:#2544bb }
-.chroma .s1 { color:#2544bb }
-.chroma .ss { color:#2544bb }
-.chroma .m { color:#0000c0 }
-.chroma .mb { color:#0000c0 }
-.chroma .mf { color:#0000c0 }
-.chroma .mh { color:#0000c0 }
-.chroma .mi { color:#0000c0 }
-.chroma .il { color:#0000c0 }
-.chroma .mo { color:#0000c0 }
-.chroma .o { color:#00538b }
-.chroma .ow { color:#00538b }
-.chroma .or { color:#00538b }
-.chroma .c { color:#505050 }
-.chroma .ch { color:#505050 }
-.chroma .cm { color:#505050 }
-.chroma .c1 { color:#505050 }
-.chroma .cs { color:#505050 }
-.chroma .cp { color:#505050 }
-.chroma .cpf { color:#505050 }
+.chroma .k { color:#cf222e }
+.chroma .kc { color:#cf222e }
+.chroma .kd { color:#cf222e }
+.chroma .kn { color:#cf222e }
+.chroma .kp { color:#cf222e }
+.chroma .kr { color:#cf222e }
+.chroma .kt { color:#cf222e }
+.chroma .na { color:#1f2328 }
+.chroma .nc { color:#1f2328 }
+.chroma .no { color:#0550ae }
+.chroma .nd { color:#0550ae }
+.chroma .ni { color:#6639ba }
+.chroma .nl { color:#900;font-weight:bold }
+.chroma .nn { color:#24292e }
+.chroma .nx { color:#1f2328 }
+.chroma .nt { color:#0550ae }
+.chroma .nb { color:#6639ba }
+.chroma .bp { color:#6a737d }
+.chroma .nv { color:#953800 }
+.chroma .vc { color:#953800 }
+.chroma .vg { color:#953800 }
+.chroma .vi { color:#953800 }
+.chroma .vm { color:#953800 }
+.chroma .nf { color:#6639ba }
+.chroma .fm { color:#6639ba }
+.chroma .s { color:#0a3069 }
+.chroma .sa { color:#0a3069 }
+.chroma .sb { color:#0a3069 }
+.chroma .sc { color:#0a3069 }
+.chroma .dl { color:#0a3069 }
+.chroma .sd { color:#0a3069 }
+.chroma .s2 { color:#0a3069 }
+.chroma .se { color:#0a3069 }
+.chroma .sh { color:#0a3069 }
+.chroma .si { color:#0a3069 }
+.chroma .sx { color:#0a3069 }
+.chroma .sr { color:#0a3069 }
+.chroma .s1 { color:#0a3069 }
+.chroma .ss { color:#032f62 }
+.chroma .m { color:#0550ae }
+.chroma .mb { color:#0550ae }
+.chroma .mf { color:#0550ae }
+.chroma .mh { color:#0550ae }
+.chroma .mi { color:#0550ae }
+.chroma .il { color:#0550ae }
+.chroma .mo { color:#0550ae }
+.chroma .o { color:#0550ae }
+.chroma .ow { color:#0550ae }
+.chroma .or { color:#0550ae }
+.chroma .p { color:#1f2328 }
+.chroma .c { color:#57606a }
+.chroma .ch { color:#57606a }
+.chroma .cm { color:#57606a }
+.chroma .c1 { color:#57606a }
+.chroma .cs { color:#57606a }
+.chroma .cp { color:#57606a }
+.chroma .cpf { color:#57606a }
+.chroma .gd { color:#82071e;background-color:#ffebe9 }
+.chroma .ge { color:#1f2328 }
+.chroma .gi { color:#116329;background-color:#dafbe1 }
+.chroma .go { color:#1f2328 }
+.chroma .gl { text-decoration:underline }
+.chroma .w { color:#fff }
+
+// Added after generation, keep it when regenerating: the style's NameBuiltinPseudo colour (#6a737d) is 4.49:1
+.chroma .bp { color:#59636e }

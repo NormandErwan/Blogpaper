@@ -240,7 +240,7 @@ markup:
     noClasses: false
 ```
 
-The theme then colours code with `modus-operandi` in light mode and `github-dark` in dark mode. Both
+The theme then colours code with `github` in light mode and `github-dark` in dark mode. Both
 meet WCAG AA contrast.
 
 To use other colours, copy `assets/css/_chroma-light.scss` or `_chroma-dark.scss` to your site's
