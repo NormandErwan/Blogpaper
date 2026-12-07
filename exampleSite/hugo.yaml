@@ -16,7 +16,7 @@ theme: Blogpaper
 
 markup:
   highlight:
-    style: github-dark # Hugo's default (monokai) fails WCAG AA contrast
+    noClasses: false # The theme's code colours, which follow the light or dark mode
   goldmark:
     renderer:
       unsafe: true

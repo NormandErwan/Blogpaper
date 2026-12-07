@@ -219,14 +219,22 @@ and keyboard focus. To change the markup, copy `layouts/_markup/render-heading.h
 
 ## Syntax highlighting
 
-Hugo's default code style (`monokai`) fails WCAG AA contrast, and a theme cannot change it. Add to your
-site configuration a style that passes, such as `github-dark` or `modus-operandi`:
+To make code blocks follow the light or dark mode, add to your site configuration:
 
 ```yml
 markup:
   highlight:
-    style: github-dark
+    noClasses: false
 ```
+
+The theme then colours code with `github` in light mode and `github-dark` in dark mode. Both
+meet WCAG AA contrast.
+
+To use other colours, copy `assets/css/_chroma-light.scss` or `_chroma-dark.scss` to your site's
+`assets/css/` folder. Then regenerate it with the command in its first lines and another `--style`.
+
+Without `noClasses: false`, Hugo colours code with `markup.highlight.style`, the same in both modes.
+Its default (`monokai`) fails WCAG AA contrast: set a style that passes, such as `github-dark`.
 
 ## Troubleshooting / FAQ
 
