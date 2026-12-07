@@ -47,7 +47,7 @@ the next section to configure your site and add banner images on your pages.
     title: # Your site title
     baseURL: # Hostname (and path) to the root, e.g. https://bep.is/
     copyright: # Optional, will be displayed on site's footer, if this line is removed an default copyright will be generated
-    locale: en # The language code of your site, by default "en" (named languageCode before Hugo 0.158)
+    locale: en # The language code of your site, by default "en"
     menus:
       main: # Optional, the menu to display on top-right of your site, see https://gohugo.io/templates/menu-templates/#site-config-menus
         - name: About
@@ -57,15 +57,14 @@ the next section to configure your site and add banner images on your pages.
       subtitleLength: 25 # The number of words on the subtitle of a page
       author:
         name: # Your name
-      navHome: # Optional, the label of the home link in the navigation bar, by default the site title
-      twitterHandle: # Optional, your Twitter / X handle without the @, used for the twitter:site meta tag
-      datetimeFormat: ":date_long" # Optional, the date format of the pages: a Go layout like "January 2, 2006" or a localized token like ":date_medium", see https://gohugo.io/functions/time/format/ (this is a theme param, not a Hugo setting)
-      favicon: # Optional, the path of your favicon relative to the site root, e.g. favicon.svg (put the file in your static folder), kept under baseURL when it has a path
+      navHome: # Optional, the home link label, by default the site title
+      twitterHandle: # Optional, your Twitter / X handle without the @
+      datetimeFormat: ":date_long" # Optional, the date format of the pages, e.g. "January 2, 2006", see https://gohugo.io/functions/time/format/
+      favicon: # Optional, the favicon path in your static folder, e.g. favicon.svg
     enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
 
-    This theme requires Hugo 0.158.0 or later and Dart Sass.
-    See <https://gohugo.io/getting-started/configuration/> for more configuration settings (such as `mainSections` or
+    See <https://gohugo.io/configuration/> for more configuration settings (such as `mainSections` or
     `pagination.pagerSize`).
     See also how to configure [post summaries](https://gohugo.io/content-management/summaries/) on the homepage.
 
@@ -125,8 +124,7 @@ the next section to configure your site and add banner images on your pages.
 
 ## Translate the theme
 
-The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles) come from its `i18n/` folder,
-which ships English (`en`) and French (`fr`). Dates are translated by Hugo.
+The theme's interface strings come from its `i18n/` folder, in English (`en`) and French (`fr`). Hugo translates dates.
 
 For a site in another language than English, set its `locale` in your `hugo.yaml`, e.g. `locale: fr`.
 
@@ -141,12 +139,9 @@ For a site in another language than English, set its `locale` in your `hugo.yaml
 
 - A key your file lacks falls back to the theme's file for that language, then to English.
 
-See <https://gohugo.io/functions/lang/translate/>.
-
 ## Customise banner height
 
-Banner heights are controlled by CSS custom properties. Override them with a custom CSS file in
-your `/assets/css/` folder (see the CSS customisation entry in Troubleshooting / FAQ):
+Override these CSS custom properties in a CSS file of your `/assets/css/` folder:
 
 | Variable | Default | Description |
 |---|---|---|
@@ -154,7 +149,7 @@ your `/assets/css/` folder (see the CSS customisation entry in Troubleshooting /
 | `--summary__banner-max-height` | `30rem` | Maximum height of banners on list/homepage cards |
 | `--header--main-min-height` | `0rem` | Minimum height of the full-page header banner |
 
-Example — taller summary cards with a minimum hero height:
+Example:
 
 ```css
 :root {
@@ -166,9 +161,8 @@ Example — taller summary cards with a minimum hero height:
 
 ## Publish only the images in use
 
-Pages show banners as resized WebP images, and social cards (Open Graph, Twitter / X, JSON-LD) use an
-800 px wide JPEG. The original banner images are not used, but Hugo publishes every page resource by
-default. To publish only the images that templates use, add to your site configuration:
+Hugo publishes every page resource by default, including the original banner images the theme does not
+use. To publish only the images in use, add to your site configuration:
 
 ```yml
 cascade:
@@ -176,24 +170,23 @@ cascade:
       publishResources: false
 ```
 
-Images in your content must then be published by a template: the `figure` shortcode does it, and so
-does the theme's image render hook for Markdown images (see [Markdown images](#markdown-images)). If
-your site has its own `layouts/_markup/render-image.html`, it replaces the theme's and must publish
-the images itself.
+The `figure` shortcode and [Markdown images](#markdown-images) are still published. A
+`layouts/_markup/render-image.html` of your own must publish its images itself.
 
 ## Markdown images
 
-Markdown images (`![alt](image.jpg)`) of your page bundles or of your `assets` folder are served like
-banners: as WebP images at several widths (never upscaled), with `width`, `height` and lazy loading.
-SVG, GIF and remote images are served as is. To override an attribute, e.g. to load an image above
-the fold eagerly, use Hugo's [Markdown attributes](https://gohugo.io/content-management/markdown-attributes/):
+Markdown images (`![alt](image.jpg)`) of your page bundles or of your `assets` folder are served as
+responsive WebP images, loaded lazily. SVG, GIF and remote images are served as is.
+
+To override an attribute, e.g. to load an image eagerly, use Hugo's
+[Markdown attributes](https://gohugo.io/content-management/markdown-attributes/):
 
 ```md
 ![alt](image.jpg)
 {loading="eager"}
 ```
 
-They need this in your site configuration:
+Markdown attributes need this in your site configuration:
 
 ```yml
 markup:
@@ -204,31 +197,25 @@ markup:
         block: true
 ```
 
-Images of the `figure` shortcode are served the same way; its `width`, `height` and `loading`
-parameters override the theme's values.
+The `figure` shortcode serves its images the same way.
 
 ## Alerts
 
-GitHub-style alerts render as callouts, with a colour per type in light and dark mode:
+GitHub-style alerts render as coloured callouts:
 
 ```md
 > [!NOTE]
 > Useful information that users should know, even when skimming content.
 ```
 
-The five GitHub types are styled: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`. Their titles
-come from the theme's i18n files (`alertNote`, `alertTip`...); text after the type replaces the title
-(`> [!TIP] My own title`). Other types render with the text colour. Change a colour with the
-`--alert--<type>-color` CSS custom properties (see [Customise banner height](#customise-banner-height)
-for how to override them).
+Types: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`. To set your own title, write it after the
+type: `> [!TIP] My own title`. To change a colour, override `--alert--<type>-color` as in
+[Customise banner height](#customise-banner-height).
 
 ## Heading anchors
 
-Each Markdown heading links to its own `id`, so readers can copy a link to a section: a `#` mark shows
-next to the heading on hover and on keyboard focus. Heading text and ids stay as Hugo generates them.
-A heading whose text already holds a link gets a separate `#` link instead, named for screen readers
-from the theme's i18n files (`headingAnchor`). To change the markup, copy
-`layouts/_markup/render-heading.html` to your site's `layouts/_markup/`.
+Each Markdown heading links to its own section, so readers can copy a link to it. A `#` shows on hover
+and keyboard focus. To change the markup, copy `layouts/_markup/render-heading.html` to your site.
 
 ## Syntax highlighting
 
