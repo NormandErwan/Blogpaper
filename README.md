@@ -222,6 +222,14 @@ come from the theme's i18n files (`alertNote`, `alertTip`...); text after the ty
 `--alert--<type>-color` CSS custom properties (see [Customise banner height](#customise-banner-height)
 for how to override them).
 
+## Heading anchors
+
+Each Markdown heading links to its own `id`, so readers can copy a link to a section: a `#` mark shows
+next to the heading on hover and on keyboard focus. Heading text and ids stay as Hugo generates them.
+A heading whose text already holds a link gets a separate `#` link instead, named for screen readers
+from the theme's i18n files (`headingAnchor`). To change the markup, copy
+`layouts/_markup/render-heading.html` to your site's `layouts/_markup/`.
+
 ## Syntax highlighting
 
 Hugo does not merge a theme's `markup` configuration, so the theme cannot set the code style. Hugo's
