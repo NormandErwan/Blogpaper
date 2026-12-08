@@ -15,3 +15,6 @@ alertWarning: Warning
 alertCaution: Caution
 headingAnchor: Link to section {{ .Heading }}
 table: Table {{ .Number }}
+readingTime:
+  one: 1 minute read
+  other: "{{ .Count }} minute read"

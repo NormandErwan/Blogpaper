@@ -19,6 +19,7 @@ features = [
   "JSON-LD structured data",
   "RSS feeds",
   "Heading anchor links",
+  "Optional reading time",
   "No JavaScript"
 ]
 

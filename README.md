@@ -60,6 +60,7 @@ the next section to configure your site and add banner images on your pages.
       navHome: # Optional, the label of the home link in the navigation bar, by default the site title
       twitterHandle: # Optional, your Twitter / X handle without the @, used for the twitter:site meta tag
       datetimeFormat: ":date_long" # Optional, the date format of the pages: a Go layout like "January 2, 2006" or a localized token like ":date_medium", see https://gohugo.io/functions/time/format/ (this is a theme param, not a Hugo setting)
+      readingTime: true # Optional, shows the reading time next to the date of pages, set to false to hide it (see Reading time below)
       favicon: # Optional, the path of your favicon relative to the site root, e.g. favicon.svg (put the file in your static folder), kept under baseURL when it has a path
     enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
@@ -125,7 +126,7 @@ the next section to configure your site and add banner images on your pages.
 
 ## Translate the theme
 
-The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles, the table labels) come from its `i18n/` folder,
+The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles, the table labels, the reading time) come from its `i18n/` folder,
 which ships English (`en`) and French (`fr`). Dates are translated by Hugo.
 
 For a site in another language than English, set its `locale` in your `hugo.yaml`, e.g. `locale: fr`.
@@ -180,6 +181,26 @@ Images in your content must then be published by a template: the `figure` shortc
 does the theme's image render hook for Markdown images (see [Markdown images](#markdown-images)). If
 your site has its own `layouts/_markup/render-image.html`, it replaces the theme's and must publish
 the images itself.
+
+## Reading time
+
+Pages show their reading time next to their date, in their header and on their summary cards, e.g.
+"3 minute read". Hugo computes it from the word count (`.ReadingTime`); pages without a date don't
+show it.
+
+- To hide it on the whole site, add to your site configuration:
+
+    ```yml
+    params:
+      readingTime: false
+    ```
+
+- To hide it on one page, add `readingTime: false` to the page's front matter. A page's
+  `readingTime: true` shows it even when the site hides it.
+
+The text comes from the theme's i18n files (`readingTime`, with a singular and a plural form, see
+[Translate the theme](#translate-the-theme)). To change the markup, copy
+`layouts/_partials/reading-time.html` to your site's `layouts/_partials/`.
 
 ## Markdown images
 

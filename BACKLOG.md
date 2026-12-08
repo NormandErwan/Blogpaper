@@ -27,7 +27,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] add-heading-anchors
   - [x] use-css-code-highlighting
   - [x] wrap-tables-for-mobile
-  - [ ] add-reading-time
+  - [x] add-reading-time
   - [ ] add-prev-next-links
   - [ ] add-table-of-contents
   - [ ] add-related-posts
@@ -46,17 +46,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### add-reading-time: Show the reading time of posts, as an option
-- **Status:** ready
-- **Blocked by:** add-i18n-strings
-- **Context:** PaperMod and Ananke show a reading time; Hugo provides `.ReadingTime`. The owner asked that it be an option a theme user can easily turn off or change.
-- **Next:** Add a `reading-time` partial next to the date in the page header.
-- **Done when:**
-  - [ ] A site param turns it on or off for the whole site, and a front matter param of the same name overrides it on a page.
-  - [ ] The markup lives in its own partial, so a site can replace it from its own `layouts/_partials/`.
-  - [ ] The text comes from the i18n files, with plural forms.
-  - [ ] The README documents the param, its default and how to override the partial.
 
 ### add-prev-next-links: Link to the previous and next posts, as an option
 - **Status:** ready

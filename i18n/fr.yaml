@@ -12,3 +12,6 @@ alertWarning: Avertissement
 alertCaution: Attention
 headingAnchor: Lien vers la section {{ .Heading }}
 table: Tableau {{ .Number }}
+readingTime:
+  one: 1 minute de lecture
+  other: "{{ .Count }} minutes de lecture"

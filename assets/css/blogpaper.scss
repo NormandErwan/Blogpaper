@@ -262,6 +262,16 @@ a {
     font-size: var(--header__metadata-font-size);
   }
 
+  // Reading time, see layouts/_partials/reading-time.html
+  &__metadata .reading-time {
+    margin-left: var(--header__categories_inline-list__item-margin-left);
+
+    &::before {
+      content: "\2022";
+      margin-right: var(--header__categories_inline-list__item-margin-left);
+    }
+  }
+
   &__categories {
     flex: 1;
 
