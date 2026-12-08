@@ -1,0 +1,14 @@
+{{- /*
+  Reading time of a page, from Hugo's .ReadingTime, shown next to its date (header and summary
+  cards). Shown by default: the readingTime param turns it off for the whole site
+  (params.readingTime: false) or on one page (readingTime: false in its front matter); the page's
+  value wins. Pages without a date don't show it. Text from the i18n files (readingTime).
+*/ -}}
+{{- $show := true -}}
+{{- if isset site.Params "readingtime" }}{{ $show = site.Params.readingTime }}{{ end -}}
+{{- if isset .Params "readingtime" }}{{ $show = .Params.readingTime }}{{ end -}}
+{{- if and $show .PublishDate .ReadingTime -}}
+<span class="metadata reading-time">
+  {{- T "readingTime" .ReadingTime | default (printf "%d min read" .ReadingTime) -}}
+</span>
+{{- end -}}
