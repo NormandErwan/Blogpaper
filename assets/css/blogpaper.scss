@@ -373,7 +373,7 @@ a {
     }
   }
 
-  img {
+  img, svg {
     max-width: 100%;
     height: auto; // Keeps the ratio of images with width and height attributes
   }
@@ -402,6 +402,7 @@ a {
     border: var(--pre-border);
     border-radius: var(--border-radius);
     white-space: pre-wrap;
+    overflow-wrap: anywhere; // Breaks long words (URLs) rather than overflowing narrow screens
   }
 
   // GitHub-style alerts, see layouts/_markup/render-blockquote.html
