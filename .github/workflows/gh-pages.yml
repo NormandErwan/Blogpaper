@@ -8,7 +8,7 @@ on:
 
 env:
   # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
-  HUGO_VERSION: 0.171.0
+  HUGO_VERSION: 0.171.1
   # renovate: datasource=github-releases depName=sass/dart-sass
   DART_SASS_VERSION: 1.108.2
 
