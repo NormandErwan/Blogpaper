@@ -14,3 +14,4 @@ alertImportant: Important
 alertWarning: Warning
 alertCaution: Caution
 headingAnchor: Link to section {{ .Heading }}
+table: Table {{ .Number }}

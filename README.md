@@ -125,7 +125,7 @@ the next section to configure your site and add banner images on your pages.
 
 ## Translate the theme
 
-The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles) come from its `i18n/` folder,
+The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles, the table labels) come from its `i18n/` folder,
 which ships English (`en`) and French (`fr`). Dates are translated by Hugo.
 
 For a site in another language than English, set its `locale` in your `hugo.yaml`, e.g. `locale: fr`.
@@ -229,6 +229,14 @@ next to the heading on hover and on keyboard focus. Heading text and ids stay as
 A heading whose text already holds a link gets a separate `#` link instead, named for screen readers
 from the theme's i18n files (`headingAnchor`). To change the markup, copy
 `layouts/_markup/render-heading.html` to your site's `layouts/_markup/`.
+
+## Tables
+
+Markdown tables render in a container that scrolls horizontally when the table is wider than the
+page, so a wide table does not overflow narrow screens. Keyboard users can focus the container to
+scroll it; screen readers name it from the theme's i18n files (`table`, e.g. "Table 1"). Column
+alignment from Markdown is kept. To change the markup, copy `layouts/_markup/render-table.html` to
+your site's `layouts/_markup/`.
 
 ## Syntax highlighting
 

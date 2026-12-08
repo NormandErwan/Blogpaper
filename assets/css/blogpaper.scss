@@ -439,6 +439,11 @@ a {
     }
   }
 
+  // Wide tables scroll inside their container, see layouts/_markup/render-table.html
+  .table-scroll {
+    overflow-x: auto;
+  }
+
   table {
     width: 100%;
     text-align: var(--table-text-align);

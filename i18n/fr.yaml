@@ -11,3 +11,4 @@ alertImportant: Important
 alertWarning: Avertissement
 alertCaution: Attention
 headingAnchor: Lien vers la section {{ .Heading }}
+table: Tableau {{ .Number }}

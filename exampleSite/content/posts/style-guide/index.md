@@ -182,6 +182,14 @@ Markdown | Less | Pretty
 *Still* | `renders` | **nicely**
 1 | 2 | 3
 
+A table wider than the page scrolls horizontally inside its own container, on narrow screens:
+
+| Planet  | Type        | Mean distance from the Sun | Orbital period | Day length  | Known moons | Rings |
+| ------- | ----------- | --------------------------:| --------------:| -----------:|:-----------:|:-----:|
+| Mercury | Terrestrial |               57.9 million km |      88 days |  4,222.6 h |      0      |  No   |
+| Earth   | Terrestrial |              149.6 million km |   365.2 days |     24.0 h |      1      |  No   |
+| Jupiter | Gas giant   |              778.5 million km |   4,331 days |      9.9 h |     95      |  Yes  |
+
 Table examples are from here: <https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#tables>.
 
 ## Videos
