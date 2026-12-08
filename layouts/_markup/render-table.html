@@ -1,0 +1,45 @@
+{{- /*
+  Markdown tables. Hugo's embedded render-table.html (Hugo 0.171.0), wrapped in a container that
+  scrolls horizontally when the table is wider than the page (assets/css/blogpaper.scss). The
+  container is focusable, so keyboard users can scroll it, and named for screen readers from the
+  i18n files (table).
+*/ -}}
+{{- $number := add .Ordinal 1 -}}
+<div class="table-scroll" role="region" tabindex="0" aria-label="{{ T "table" (dict "Number" $number) | default (printf "Table %d" $number) }}">
+<table
+	{{- range $k, $v := .Attributes }}
+		{{- if $v }}
+			{{- printf " %s=%q" $k ($v | transform.HTMLEscape) | safeHTMLAttr }}
+		{{- end }}
+	{{- end }}>
+	<thead>
+		{{- range .THead }}
+			<tr>
+				{{- range . }}
+					<th
+						{{- with .Alignment }}
+							{{- printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
+						{{- end -}}>
+						{{- .Text -}}
+					</th>
+				{{- end }}
+			</tr>
+		{{- end }}
+	</thead>
+	<tbody>
+		{{- range .TBody }}
+			<tr>
+				{{- range . }}
+					<td
+						{{- with .Alignment }}
+							{{- printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
+						{{- end -}}>
+						{{- .Text -}}
+					</td>
+				{{- end }}
+			</tr>
+		{{- end }}
+	</tbody>
+</table>
+</div>
+{{- /**/ -}}

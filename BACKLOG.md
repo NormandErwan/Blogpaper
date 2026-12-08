@@ -26,7 +26,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] add-alert-callouts
   - [x] add-heading-anchors
   - [x] use-css-code-highlighting
-  - [ ] wrap-tables-for-mobile
+  - [x] wrap-tables-for-mobile
   - [ ] add-reading-time
   - [ ] add-prev-next-links
   - [ ] add-table-of-contents
@@ -46,15 +46,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### wrap-tables-for-mobile: Let wide tables scroll on narrow screens
-- **Status:** ready
-- **Context:** A wide Markdown table overflows the page on mobile. Hugo's table render hook can wrap it in a scrollable container. The style guide page already overflows at 375 px before this task, from elements other than tables (spans, found while checking `add-alert-callouts`): find them too. Hugo docs: https://gohugo.io/render-hooks/tables/.
-- **Next:** Add `layouts/_markup/render-table.html` wrapping the table in a focusable, labelled container with `overflow-x: auto`.
-- **Done when:**
-  - [ ] On a 375 px wide viewport, a wide table in the example site scrolls inside its container and the page does not scroll horizontally.
-  - [ ] The scroll container is keyboard-reachable and named for screen readers.
-  - [ ] Table alignment from Markdown is kept.
 
 ### add-reading-time: Show the reading time of posts, as an option
 - **Status:** ready
@@ -109,6 +100,14 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] A page with `layout: archives` lists every regular page of `mainSections`, grouped by year, newest first.
   - [ ] The example site has an archive page linked from its menu.
   - [ ] The README explains how to add it.
+
+### pad-table-cells: Give table cells horizontal padding
+- **Status:** ready
+- **Context:** Table cells have no padding, so adjacent cells' text touches ("MercuryTerrestrial" in the style guide's wide table at 375 px). Found while checking `wrap-tables-for-mobile`. Changes the look of every table, on desktop too.
+- **Next:** Add a `--table-cell-padding` CSS variable in `:root` and apply it to `th, td` in `assets/css/blogpaper.scss`.
+- **Done when:**
+  - [ ] Adjacent cells of the style guide's tables are visibly separated, at 375 px and on desktop.
+  - [ ] The README lists the variable with the other CSS custom properties.
 
 ### add-avif-banners: Serve banners as AVIF with a WebP fallback
 - **Status:** needs owner: raise the minimum Hugo version to 0.162, or keep 0.158 and make AVIF opt-in
