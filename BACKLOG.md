@@ -29,7 +29,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] wrap-tables-for-mobile
   - [x] add-reading-time
   - [x] add-prev-next-links
-  - [ ] add-table-of-contents
+  - [x] add-table-of-contents
   - [ ] add-related-posts
   - [ ] add-archive-page
   - [ ] add-avif-banners
@@ -46,17 +46,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### add-table-of-contents: Show a table of contents on long posts, as an option
-- **Status:** ready
-- **Blocked by:** add-i18n-strings
-- **Context:** PaperMod and Archie show a table of contents. Hugo provides `.TableOfContents`; a native `<details>` element keeps it collapsible without JavaScript. The owner asked that it be an option a theme user can easily turn off or change.
-- **Next:** Add a `toc` partial shown when the page has at least a configurable number of headings.
-- **Done when:**
-  - [ ] A site param turns it on or off for the whole site, and a front matter param of the same name overrides it on a page.
-  - [ ] The minimum number of headings is a param.
-  - [ ] The markup lives in its own partial, so a site can replace it from its own `layouts/_partials/`.
-  - [ ] The README documents the params, their defaults and how to override the partial.
 
 ### add-related-posts: Suggest related posts, as an option
 - **Status:** ready

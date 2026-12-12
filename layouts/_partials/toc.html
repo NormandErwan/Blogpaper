@@ -1,0 +1,22 @@
+{{- /*
+  Table of contents of a page, from Hugo's .TableOfContents (heading levels set by the site's
+  markup.tableOfContents), in a collapsed <details> before the content. Shown by default on pages
+  with at least tocMinHeadings headings in it (3 by default). The toc param turns it off for the whole
+  site (params.toc: false) or on one page (toc: false in its front matter); tocMinHeadings can be set
+  the same way. A page's value wins. Text from the i18n files (toc).
+*/ -}}
+{{- $show := true -}}
+{{- if isset site.Params "toc" }}{{ $show = site.Params.toc }}{{ end -}}
+{{- if isset .Params "toc" }}{{ $show = .Params.toc }}{{ end -}}
+{{- $minHeadings := 3 -}}
+{{- if isset site.Params "tocminheadings" }}{{ $minHeadings = site.Params.tocMinHeadings }}{{ end -}}
+{{- if isset .Params "tocminheadings" }}{{ $minHeadings = .Params.tocMinHeadings }}{{ end -}}
+{{- $headings := len (findRE `<li>` .TableOfContents) -}}
+{{- if and $show (gt $headings 0) (ge $headings $minHeadings) -}}
+{{- $label := T "toc" | default "Table of contents" }}
+<details class="toc">
+  <summary class="toc__summary metadata">{{ $label }}</summary>
+  {{- /* Names Hugo's <nav> for screen readers, next to the site navigation. */}}
+  {{ replace .TableOfContents `<nav id="TableOfContents">` (printf `<nav id="TableOfContents" aria-label="%s">` (htmlEscape $label)) | safeHTML }}
+</details>
+{{- end -}}

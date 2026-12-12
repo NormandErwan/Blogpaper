@@ -91,6 +91,11 @@
   --table-text-align: left;
   --table__tr-border-bottom: 1px solid #ddd;
 
+  --toc-margin: 0 0 2rem 0;
+  --toc-padding: 0 0 0 var(--container-padding);
+  --toc-border: 0.1rem solid rgba(var(--color-text-rgb), 0.2);
+  --toc__summary-font-size: calc(0.9 * var(--font-size));
+
   --prev-next-gap: var(--container-padding);
   --prev-next-margin-top: var(--header--main-margin-bottom);
   --prev-next__link-min-width: 20rem;
@@ -508,6 +513,23 @@ a {
   }
 }
 
+/* Table of contents, see layouts/_partials/toc.html */
+
+.toc {
+  margin: var(--toc-margin);
+  padding: var(--toc-padding);
+  border-left: var(--toc-border);
+
+  &__summary {
+    cursor: pointer;
+    font-size: var(--toc__summary-font-size);
+  }
+
+  ul {
+    margin: 0;
+  }
+}
+
 /* Previous and next posts, see layouts/_partials/prev-next.html */
 
 .prev-next {
@@ -571,6 +593,7 @@ a {
 
 @media print {
   .nav,
+  .toc,
   .prev-next,
   .footer--main {
     display: none;
