@@ -3,6 +3,8 @@
     {{ partial "header" . }}
 
     <div class="container">
+      {{- partial "toc.html" . }}
+
       <div class="content">{{ .Content }}</div>
 
       {{- if .Params.tags }}

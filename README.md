@@ -61,6 +61,8 @@ the next section to configure your site and add banner images on your pages.
       twitterHandle: # Optional, your Twitter / X handle without the @, used for the twitter:site meta tag
       datetimeFormat: ":date_long" # Optional, the date format of the pages: a Go layout like "January 2, 2006" or a localized token like ":date_medium", see https://gohugo.io/functions/time/format/ (this is a theme param, not a Hugo setting)
       readingTime: true # Optional, shows the reading time next to the date of pages, set to false to hide it (see Reading time below)
+      toc: true # Optional, shows a collapsed table of contents before the content of long pages, set to false to hide it (see Table of contents below)
+      tocMinHeadings: 3 # Optional, the number of headings from which a page shows its table of contents
       prevNextLinks: true # Optional, links to the previous and next posts at the end of each post, set to false to hide them (see Previous and next posts below)
       favicon: # Optional, the path of your favicon relative to the site root, e.g. favicon.svg (put the file in your static folder), kept under baseURL when it has a path
     enableRobotsTXT: true # Optional, generates a robots.txt file
@@ -127,7 +129,7 @@ the next section to configure your site and add banner images on your pages.
 
 ## Translate the theme
 
-The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles, the table labels, the reading time, the previous and next post labels) come from its `i18n/` folder,
+The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles, the table labels, the reading time, the table of contents and the previous and next post labels) come from its `i18n/` folder,
 which ships English (`en`) and French (`fr`). Dates are translated by Hugo.
 
 For a site in another language than English, set its `locale` in your `hugo.yaml`, e.g. `locale: fr`.
@@ -202,6 +204,32 @@ show it.
 The text comes from the theme's i18n files (`readingTime`, with a singular and a plural form, see
 [Translate the theme](#translate-the-theme)). To change the markup, copy
 `layouts/_partials/reading-time.html` to your site's `layouts/_partials/`.
+
+## Table of contents
+
+Pages with at least 3 headings show a table of contents before their content, collapsed in a
+`<details>` element that readers open with a click, without JavaScript. Hugo builds it from the
+`h2` and `h3` headings by default; to change the levels, set
+[`markup.tableOfContents`](https://gohugo.io/configuration/markup/#table-of-contents) in your site
+configuration. Only the headings it lists count towards the minimum.
+
+- To hide it on the whole site, or to change the minimum number of headings, add to your site
+  configuration:
+
+    ```yml
+    params:
+      toc: false
+      tocMinHeadings: 5
+    ```
+
+- Both params also work in a page's front matter, where they win over the site's: `toc: false` hides
+  the table of contents on that page, `toc: true` shows it even when the site hides it,
+  `tocMinHeadings: 1` shows it from the first heading.
+
+The summary text comes from the theme's i18n files (`toc`, see
+[Translate the theme](#translate-the-theme)). To change the markup, copy
+`layouts/_partials/toc.html` to your site's `layouts/_partials/`; its spacing and border come from
+the `--toc-*` CSS custom properties. It is hidden when printing.
 
 ## Previous and next posts
 

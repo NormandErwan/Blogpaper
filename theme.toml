@@ -20,6 +20,7 @@ features = [
   "RSS feeds",
   "Heading anchor links",
   "Optional reading time",
+  "Optional table of contents",
   "No JavaScript"
 ]
 
