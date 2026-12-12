@@ -28,7 +28,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] use-css-code-highlighting
   - [x] wrap-tables-for-mobile
   - [x] add-reading-time
-  - [ ] add-prev-next-links
+  - [x] add-prev-next-links
   - [ ] add-table-of-contents
   - [ ] add-related-posts
   - [ ] add-archive-page
@@ -46,17 +46,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### add-prev-next-links: Link to the previous and next posts, as an option
-- **Status:** ready
-- **Blocked by:** add-i18n-strings
-- **Context:** PaperMod and Bear Blog link to the previous and next posts; Hugo provides `.PrevInSection` and `.NextInSection`. The owner asked that it be an option a theme user can easily turn off or change.
-- **Next:** Add a `prev-next` partial at the end of `layouts/page.html`, inside a labelled `nav`.
-- **Done when:**
-  - [ ] A site param turns it on or off for the whole site, and a front matter param of the same name overrides it on a page.
-  - [ ] The markup lives in its own partial, so a site can replace it from its own `layouts/_partials/`.
-  - [ ] Labels come from the i18n files.
-  - [ ] The README documents the param, its default and how to override the partial.
 
 ### add-table-of-contents: Show a table of contents on long posts, as an option
 - **Status:** ready

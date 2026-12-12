@@ -61,6 +61,7 @@ the next section to configure your site and add banner images on your pages.
       twitterHandle: # Optional, your Twitter / X handle without the @, used for the twitter:site meta tag
       datetimeFormat: ":date_long" # Optional, the date format of the pages: a Go layout like "January 2, 2006" or a localized token like ":date_medium", see https://gohugo.io/functions/time/format/ (this is a theme param, not a Hugo setting)
       readingTime: true # Optional, shows the reading time next to the date of pages, set to false to hide it (see Reading time below)
+      prevNextLinks: true # Optional, links to the previous and next posts at the end of each post, set to false to hide them (see Previous and next posts below)
       favicon: # Optional, the path of your favicon relative to the site root, e.g. favicon.svg (put the file in your static folder), kept under baseURL when it has a path
     enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
@@ -126,7 +127,7 @@ the next section to configure your site and add banner images on your pages.
 
 ## Translate the theme
 
-The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles, the table labels, the reading time) come from its `i18n/` folder,
+The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles, the table labels, the reading time, the previous and next post labels) come from its `i18n/` folder,
 which ships English (`en`) and French (`fr`). Dates are translated by Hugo.
 
 For a site in another language than English, set its `locale` in your `hugo.yaml`, e.g. `locale: fr`.
@@ -201,6 +202,28 @@ show it.
 The text comes from the theme's i18n files (`readingTime`, with a singular and a plural form, see
 [Translate the theme](#translate-the-theme)). To change the markup, copy
 `layouts/_partials/reading-time.html` to your site's `layouts/_partials/`.
+
+## Previous and next posts
+
+Posts end with links to the previous (older) and next (newer) post of their section, each with its
+title. Only the pages of your main sections (Hugo's `mainSections` setting) get them.
+The first post has no previous link, the last one no next link.
+
+- To hide them on the whole site, add to your site configuration:
+
+    ```yml
+    params:
+      prevNextLinks: false
+    ```
+
+- To hide them on one post, add `prevNextLinks: false` to its front matter. A post's
+  `prevNextLinks: true` shows them even when the site hides them.
+
+The order is Hugo's default sort of the section: weight, then date. The labels come from the theme's
+i18n files (`prevNextLinks` names the navigation for screen readers, `prevNextPrevious` and
+`prevNextNext` label the links, see [Translate the theme](#translate-the-theme)). To change the
+markup, copy `layouts/_partials/prev-next.html` to your site's `layouts/_partials/`; its spacing
+comes from the `--prev-next-*` CSS custom properties.
 
 ## Markdown images
 

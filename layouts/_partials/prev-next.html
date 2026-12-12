@@ -1,0 +1,31 @@
+{{- /*
+  Links to the previous (older) and next (newer) pages of the same section, at the end of the pages
+  of the site's main sections (site.MainSections). Shown by default: the prevNextLinks param turns
+  them off for the whole site (params.prevNextLinks: false) or on one page (prevNextLinks: false in
+  its front matter); the page's value wins. Text from the i18n files (prevNextLinks,
+  prevNextPrevious, prevNextNext).
+*/ -}}
+{{- $show := true -}}
+{{- if isset site.Params "prevnextlinks" }}{{ $show = site.Params.prevNextLinks }}{{ end -}}
+{{- if isset .Params "prevnextlinks" }}{{ $show = .Params.prevNextLinks }}{{ end -}}
+{{- if and $show (in site.MainSections .Section) -}}
+{{- /* .PrevInSection is the older page, .NextInSection the newer one (Hugo's default sort). */ -}}
+{{- $previous := .PrevInSection -}}
+{{- $next := .NextInSection -}}
+{{- if or $previous $next }}
+<nav class="prev-next" aria-label="{{ T "prevNextLinks" | default "More posts" }}">
+  {{- with $previous }}
+  <a class="prev-next__link prev-next__link--previous" href="{{ .RelPermalink }}" rel="prev">
+    <span class="metadata prev-next__label"><span aria-hidden="true">&larr;</span> {{ T "prevNextPrevious" | default "Previous post" }}</span>
+    <span class="prev-next__title">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+  {{- with $next }}
+  <a class="prev-next__link prev-next__link--next" href="{{ .RelPermalink }}" rel="next">
+    <span class="metadata prev-next__label">{{ T "prevNextNext" | default "Next post" }} <span aria-hidden="true">&rarr;</span></span>
+    <span class="prev-next__title">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}
+{{- end -}}

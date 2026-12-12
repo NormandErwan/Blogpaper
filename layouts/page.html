@@ -10,6 +10,8 @@
         {{- partial "taxonomies" (dict "Page" . "term" "tags") }}
       </footer>
       {{- end }}
+
+      {{- partial "prev-next.html" . }}
     </div>
   </article>
 {{ end }}
