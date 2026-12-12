@@ -594,7 +594,6 @@ a {
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
     align-items: baseline;
-    justify-items: start; // The link underline spans the title only
   }
 }
 

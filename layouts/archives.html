@@ -20,7 +20,7 @@
             {{- range .Pages }}
             <li class="archives__item">
               {{ partial "datetime.html" . }}
-              <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+              <span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></span>
             </li>
             {{- end }}
           </ul>
