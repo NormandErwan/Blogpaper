@@ -15,7 +15,7 @@
         {{- $pages := where site.RegularPages "Section" "in" site.MainSections }}
         {{- range $pages.GroupByPublishDate "2006" }}
         <section class="archives__year">
-          <h2 id="{{ .Key }}">{{ .Key }}</h2>
+          <h2 class="archives__year-title" id="{{ .Key }}">{{ .Key }}</h2>
           <ul class="archives__list">
             {{- range .Pages }}
             <li class="archives__item">

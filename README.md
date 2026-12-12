@@ -277,8 +277,7 @@ menus:
 ```
 
 The dates follow the `datetimeFormat` param. To change the markup, copy `layouts/archives.html`
-to your site's `layouts/`; the spacing between posts comes from the `--archives__item-margin` CSS
-custom property.
+to your site's `layouts/`; its spacing comes from the `--archives__*` CSS custom properties.
 
 ## Markdown images
 
