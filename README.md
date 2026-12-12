@@ -208,10 +208,11 @@ The text comes from the theme's i18n files (`readingTime`, with a singular and a
 ## Table of contents
 
 Pages with at least 3 headings show a table of contents before their content, collapsed in a
-`<details>` element that readers open with a click, without JavaScript. Hugo builds it from the
-`h2` and `h3` headings by default; to change the levels, set
-[`markup.tableOfContents`](https://gohugo.io/configuration/markup/#table-of-contents) in your site
-configuration. Only the headings it lists count towards the minimum.
+`<details>` element that readers open with a click, without JavaScript. It lists the `##` and `###`
+headings by default; Hugo's
+[`markup.tableOfContents`](https://gohugo.io/configuration/markup/#table-of-contents) changes the
+levels for the whole site, e.g. `endLevel: 2` for `##` headings only. Only the headings listed count
+towards the minimum.
 
 - To hide it on the whole site, or to change the minimum number of headings, add to your site
   configuration:
