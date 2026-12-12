@@ -25,14 +25,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ## Tasks
 
-### pad-table-cells: Give table cells horizontal padding
-- **Status:** ready
-- **Context:** Table cells have no padding, so adjacent cells' text touches ("MercuryTerrestrial" in the style guide's wide table at 375 px). Found while checking `wrap-tables-for-mobile`. Changes the look of every table, on desktop too.
-- **Next:** Add a `--table-cell-padding` CSS variable in `:root` and apply it to `th, td` in `assets/css/blogpaper.scss`.
-- **Done when:**
-  - [ ] Adjacent cells of the style guide's tables are visibly separated, at 375 px and on desktop.
-  - [ ] The README lists the variable with the other CSS custom properties.
-
 ### support-hugo-module: Make the theme installable as a Hugo module
 - **Status:** ready
 - **Context:** The README documents a git copy or submodule. Ananke and Blowfish also document installing as a Hugo module, the method current Hugo docs recommend, which needs a `go.mod` at the theme root.
