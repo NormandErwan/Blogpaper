@@ -15,3 +15,6 @@ table: Tableau {{ .Number }}
 readingTime:
   one: 1 minute de lecture
   other: "{{ .Count }} minutes de lecture"
+prevNextLinks: Autres articles
+prevNextPrevious: Article précédent
+prevNextNext: Article suivant

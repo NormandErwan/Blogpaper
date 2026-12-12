@@ -91,6 +91,11 @@
   --table-text-align: left;
   --table__tr-border-bottom: 1px solid #ddd;
 
+  --prev-next-gap: var(--container-padding);
+  --prev-next-margin-top: var(--header--main-margin-bottom);
+  --prev-next__link-min-width: 20rem;
+  --prev-next__label-font-size: calc(0.8 * var(--font-size));
+
   --footer-font-size: calc(0.8 * var(--font-size));
   --footer-margin-top: var(--header--main-margin-bottom);
 }
@@ -503,6 +508,39 @@ a {
   }
 }
 
+/* Previous and next posts, see layouts/_partials/prev-next.html */
+
+.prev-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--prev-next-gap);
+  margin-top: var(--prev-next-margin-top);
+
+  &__link {
+    flex: 1 1 var(--prev-next__link-min-width);
+    border-bottom: none;
+
+    // The title carries the link underline, the label stays plain
+    &:hover .prev-next__title {
+      border-bottom-color: var(--color-text);
+    }
+  }
+
+  &__link--next {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  &__label {
+    display: block;
+    font-size: var(--prev-next__label-font-size);
+  }
+
+  &__title {
+    border-bottom: 0.1rem solid rgba(var(--color-text-rgb), var(--color-link-underline-opacity));
+  }
+}
+
 /* Footer */
 
 .footer--main {
@@ -533,6 +571,7 @@ a {
 
 @media print {
   .nav,
+  .prev-next,
   .footer--main {
     display: none;
   }
