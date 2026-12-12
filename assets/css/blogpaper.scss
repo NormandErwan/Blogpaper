@@ -90,6 +90,7 @@
 
   --table-text-align: left;
   --table__tr-border-bottom: 1px solid #ddd;
+  --table-cell-padding: 0 1rem; // Separates adjacent cells; the outer edges stay aligned with the text
 
   --toc-margin: 0 0 2rem 0;
   --toc-padding: 0 0 0 var(--container-padding);
@@ -475,6 +476,15 @@ a {
 
     th, td {
       border-bottom: var(--table__tr-border-bottom);
+      padding: var(--table-cell-padding);
+
+      &:first-child {
+        padding-left: 0;
+      }
+
+      &:last-child {
+        padding-right: 0;
+      }
     }
   }
 
