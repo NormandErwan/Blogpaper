@@ -30,8 +30,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] add-reading-time
   - [x] add-prev-next-links
   - [x] add-table-of-contents
-  - [ ] add-related-posts
-  - [ ] add-archive-page
+  - [x] add-archive-page
   - [ ] add-avif-banners
   - [ ] add-server-side-math
 
@@ -46,27 +45,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### add-related-posts: Suggest related posts, as an option
-- **Status:** ready
-- **Blocked by:** add-i18n-strings
-- **Context:** PaperMod suggests related posts; Hugo computes them with `.Site.RegularPages.Related` and the `related` configuration (https://gohugo.io/content-management/related-content/). The owner asked that it be an option a theme user can easily turn off or change.
-- **Next:** Add a `related` partial after the post, reusing the summary card style, with a param for the number of posts.
-- **Done when:**
-  - [ ] A site param turns it on or off for the whole site, and a front matter param of the same name overrides it on a page.
-  - [ ] The number of posts is a param.
-  - [ ] The markup lives in its own partial, so a site can replace it from its own `layouts/_partials/`.
-  - [ ] The README documents the params, their defaults and how to tune Hugo's `related` configuration.
-
-### add-archive-page: Add a year-grouped archive page
-- **Status:** ready
-- **Blocked by:** add-i18n-strings
-- **Context:** PaperMod offers an archive page listing every post by year. Paginated summaries with large banners make old posts hard to find.
-- **Next:** Add an `archives` layout a site selects with `layout: archives` in a content file, grouping posts with `GroupByDate "2006"`.
-- **Done when:**
-  - [ ] A page with `layout: archives` lists every regular page of `mainSections`, grouped by year, newest first.
-  - [ ] The example site has an archive page linked from its menu.
-  - [ ] The README explains how to add it.
 
 ### pad-table-cells: Give table cells horizontal padding
 - **Status:** ready

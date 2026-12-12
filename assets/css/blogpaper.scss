@@ -101,6 +101,10 @@
   --prev-next__link-min-width: 20rem;
   --prev-next__label-font-size: calc(0.8 * var(--font-size));
 
+  --archives__year-title-margin: 2rem 0 0.5rem 0;
+  --archives__list-row-gap: 1rem;
+  --archives__list-column-gap: 2rem;
+
   --footer-font-size: calc(0.8 * var(--font-size));
   --footer-margin-top: var(--header--main-margin-bottom);
 }
@@ -560,6 +564,36 @@ a {
 
   &__title {
     border-bottom: 0.1rem solid rgba(var(--color-text-rgb), var(--color-link-underline-opacity));
+  }
+}
+
+/* Archive page, see layouts/archives.html */
+
+.archives {
+  &__year-title {
+    margin: var(--archives__year-title-margin);
+  }
+
+  &__year:first-child &__year-title {
+    margin-top: 0;
+  }
+
+  // One row per post: the dates in the first column, the titles aligned in the second
+  &__list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--archives__list-row-gap) var(--archives__list-column-gap);
+    align-items: baseline;
+    margin-top: 0;
+    list-style: none;
+    padding-left: 0;
+  }
+
+  &__item {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
   }
 }
 

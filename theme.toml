@@ -21,6 +21,7 @@ features = [
   "Heading anchor links",
   "Optional reading time",
   "Optional table of contents",
+  "Year-grouped archive page",
   "No JavaScript"
 ]
 

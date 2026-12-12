@@ -29,5 +29,7 @@ params:
 
 menus:
   main:
+    - name: Archives
+      url: /archives
     - name: About
       url: /about

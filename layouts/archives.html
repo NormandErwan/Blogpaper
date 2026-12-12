@@ -1,0 +1,32 @@
+{{- /*
+  Archive page: every regular page of the site's main sections (site.MainSections), grouped by
+  publication year, newest first. A site selects it with `layout: archives` in the front matter of
+  a content file; that file's content shows above the list. Each entry reuses the datetime
+  partial, so it follows the datetimeFormat param.
+*/ -}}
+{{ define "main" }}
+  <article class="post">
+    {{ partial "header" . }}
+
+    <div class="container">
+      <div class="content">
+        {{- .Content }}
+
+        {{- $pages := where site.RegularPages "Section" "in" site.MainSections }}
+        {{- range $pages.GroupByPublishDate "2006" }}
+        <section class="archives__year">
+          <h2 class="archives__year-title" id="{{ .Key }}">{{ .Key }}</h2>
+          <ul class="archives__list">
+            {{- range .Pages }}
+            <li class="archives__item">
+              {{ partial "datetime.html" . }}
+              <span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></span>
+            </li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+      </div>
+    </div>
+  </article>
+{{ end }}
