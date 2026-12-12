@@ -13,27 +13,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ## Plans
 
-### modernise-theme: Bring Blogpaper up to current Hugo blog themes
-- **Goal:** Blogpaper offers the no-JavaScript features that current Hugo versions and popular blog themes (PaperMod, Ananke, Blowfish, Stack, Archie) offer.
-- **Done when:**
-  - [ ] Every task below is done or dropped.
-  - [ ] The theme still ships no JavaScript, except opt-in features whose task says otherwise.
-- **Tasks:**
-  - [x] add-i18n-strings
-  - [x] translate-pagination-labels
-  - [x] add-image-render-hook
-  - [x] responsive-figure-images
-  - [x] add-alert-callouts
-  - [x] add-heading-anchors
-  - [x] use-css-code-highlighting
-  - [x] wrap-tables-for-mobile
-  - [x] add-reading-time
-  - [x] add-prev-next-links
-  - [x] add-table-of-contents
-  - [x] add-archive-page
-  - [ ] add-avif-banners
-  - [ ] add-server-side-math
-
 ### grow-adoption: Make the theme easier to find, try and install
 - **Goal:** A Hugo user who finds Blogpaper can see what it does, start a site from it in minutes, and install it the way current Hugo docs recommend.
 - **Done when:**
@@ -45,25 +24,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### add-avif-banners: Serve banners as AVIF with a WebP fallback
-- **Status:** needs owner: raise the minimum Hugo version to 0.162, or keep 0.158 and make AVIF opt-in
-- **Context:** Hugo encodes AVIF since 0.162 (https://gohugo.io/configuration/imaging/#avif); the theme requires 0.158. AVIF banners are smaller than WebP, but each variant adds build time. A `<picture>` element keeps WebP as the fallback.
-- **Next:** Once the owner decides, measure the example site's output size and build time with AVIF variants.
-- **Done when:**
-  - [ ] Banners are served in a `<picture>` with AVIF and WebP sources.
-  - [ ] Output size and build time, before and after, are recorded in the PR.
-  - [ ] `hugo.toml`, `theme.toml` and the README state the minimum Hugo version that results.
-
-### add-server-side-math: Render math at build time, as an option
-- **Status:** ready
-- **Context:** Hugo's `transform.ToMath` renders LaTeX math to MathML/HTML at build time, through a passthrough render hook (https://gohugo.io/content-management/mathematics/), so readers need no JavaScript. It needs the KaTeX stylesheet and fonts. The owner asked that it be an option a theme user can easily turn off or change.
-- **Next:** Add a passthrough render hook calling `transform.ToMath`, and load the KaTeX CSS only on pages that contain math.
-- **Done when:**
-  - [ ] Inline and block math render with no JavaScript in the page.
-  - [ ] A site param turns math on or off, and a front matter param of the same name overrides it on a page.
-  - [ ] The KaTeX CSS and fonts are served from the site, not a CDN, and only on pages with math.
-  - [ ] The README documents the params and the `passthrough` markup settings a site must add.
 
 ### support-hugo-module: Make the theme installable as a Hugo module
 - **Status:** ready
@@ -98,7 +58,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### refresh-gallery-screenshots: Refresh the gallery screenshots and README images
 - **Status:** ready
-- **Context:** `images/screenshot.png` (1500 × 1000), `images/tn.png` (900 × 600), `images/post-page.gif` and the `after-install-*` images predate the 2026 redesign. The Hugo themes gallery shows the first two (3:2 ratio, minimum sizes in https://github.com/gohugoio/hugoThemesSiteBuilder). Best done last in the `modernise-theme` plan, once visible features land.
+- **Context:** `images/screenshot.png` (1500 × 1000), `images/tn.png` (900 × 600), `images/post-page.gif` and the `after-install-*` images predate the 2026 redesign. The Hugo themes gallery shows the first two (3:2 ratio, minimum sizes in https://github.com/gohugoio/hugoThemesSiteBuilder). The `modernise-theme` plan is finished, so the demo now shows every planned feature.
 - **Next:** Script the captures with Playwright on the built example site, at the gallery's sizes.
 - **Done when:**
   - [ ] Every image in `images/` shows the current demo, at the gallery's ratio and minimum sizes.

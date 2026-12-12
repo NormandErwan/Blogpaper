@@ -187,6 +187,11 @@ a {
   border-radius: var(--border-radius);
 }
 
+// The <picture> around images with an AVIF source must not change their layout
+picture {
+  display: contents;
+}
+
 .banner {
   position: relative;
   margin: 0;
