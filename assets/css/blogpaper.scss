@@ -101,6 +101,8 @@
   --prev-next__link-min-width: 20rem;
   --prev-next__label-font-size: calc(0.8 * var(--font-size));
 
+  --archives__item-margin: 0 0 0.5rem 0;
+
   --footer-font-size: calc(0.8 * var(--font-size));
   --footer-margin-top: var(--header--main-margin-bottom);
 }
@@ -560,6 +562,23 @@ a {
 
   &__title {
     border-bottom: 0.1rem solid rgba(var(--color-text-rgb), var(--color-link-underline-opacity));
+  }
+}
+
+/* Archive page, see layouts/archives.html */
+
+.archives {
+  &__list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  &__item {
+    margin: var(--archives__item-margin);
+
+    .datetime {
+      display: block;
+    }
   }
 }
 

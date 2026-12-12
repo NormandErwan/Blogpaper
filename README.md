@@ -254,6 +254,32 @@ i18n files (`prevNextLinks` names the navigation for screen readers, `prevNextPr
 markup, copy `layouts/_partials/prev-next.html` to your site's `layouts/_partials/`; its spacing
 comes from the `--prev-next-*` CSS custom properties.
 
+## Archive page
+
+An archive page lists every post of your main sections (Hugo's `mainSections` setting), grouped
+by year, newest first, each with its date and title. To add one, create a content file, for
+example `content/archives.md`:
+
+```yml
+---
+title: Archives
+layout: archives
+---
+```
+
+The file's content, if any, shows above the list. Link it from your menu:
+
+```yml
+menus:
+  main:
+    - name: Archives
+      url: /archives
+```
+
+The dates follow the `datetimeFormat` param. To change the markup, copy `layouts/archives.html`
+to your site's `layouts/`; the spacing between posts comes from the `--archives__item-margin` CSS
+custom property.
+
 ## Markdown images
 
 Markdown images (`![alt](image.jpg)`) of your page bundles or of your `assets` folder are served like

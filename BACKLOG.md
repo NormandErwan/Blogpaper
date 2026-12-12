@@ -30,7 +30,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] add-reading-time
   - [x] add-prev-next-links
   - [x] add-table-of-contents
-  - [ ] add-archive-page
+  - [x] add-archive-page
   - [ ] add-avif-banners
   - [ ] add-server-side-math
 
@@ -45,16 +45,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### add-archive-page: Add a year-grouped archive page
-- **Status:** ready
-- **Blocked by:** add-i18n-strings
-- **Context:** PaperMod offers an archive page listing every post by year. Paginated summaries with large banners make old posts hard to find.
-- **Next:** Add an `archives` layout a site selects with `layout: archives` in a content file, grouping posts with `GroupByDate "2006"`.
-- **Done when:**
-  - [ ] A page with `layout: archives` lists every regular page of `mainSections`, grouped by year, newest first.
-  - [ ] The example site has an archive page linked from its menu.
-  - [ ] The README explains how to add it.
 
 ### pad-table-cells: Give table cells horizontal padding
 - **Status:** ready
