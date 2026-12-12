@@ -32,7 +32,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] add-table-of-contents
   - [x] add-archive-page
   - [ ] add-avif-banners
-  - [ ] add-server-side-math
 
 ### grow-adoption: Make the theme easier to find, try and install
 - **Goal:** A Hugo user who finds Blogpaper can see what it does, start a site from it in minutes, and install it the way current Hugo docs recommend.
@@ -62,16 +61,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] Banners are served in a `<picture>` with AVIF and WebP sources.
   - [ ] Output size and build time, before and after, are recorded in the PR.
   - [ ] `hugo.toml`, `theme.toml` and the README state the minimum Hugo version that results.
-
-### add-server-side-math: Render math at build time, as an option
-- **Status:** ready
-- **Context:** Hugo's `transform.ToMath` renders LaTeX math to MathML/HTML at build time, through a passthrough render hook (https://gohugo.io/content-management/mathematics/), so readers need no JavaScript. It needs the KaTeX stylesheet and fonts. The owner asked that it be an option a theme user can easily turn off or change.
-- **Next:** Add a passthrough render hook calling `transform.ToMath`, and load the KaTeX CSS only on pages that contain math.
-- **Done when:**
-  - [ ] Inline and block math render with no JavaScript in the page.
-  - [ ] A site param turns math on or off, and a front matter param of the same name overrides it on a page.
-  - [ ] The KaTeX CSS and fonts are served from the site, not a CDN, and only on pages with math.
-  - [ ] The README documents the params and the `passthrough` markup settings a site must add.
 
 ### support-hugo-module: Make the theme installable as a Hugo module
 - **Status:** ready
