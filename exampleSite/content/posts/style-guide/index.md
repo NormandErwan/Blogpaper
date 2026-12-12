@@ -37,7 +37,7 @@ This theme supports regular image, wide images and full-width images, all with o
 
 {{< figure src="banner.jpg" caption="A full-width image with caption. [Alexey Topolyanskiy](https://unsplash.com/photos/-oWyJoSqBRM)." class="full-width" >}}
 
-A Markdown image (`![alt](image.jpg)`) is served as responsive WebP images, loaded lazily. Photo by [Philippe Wuyts](https://unsplash.com/photos/_h7aBovKia4).
+A Markdown image (`![alt](image.jpg)`) is served as responsive AVIF images with a WebP fallback, loaded lazily. Photo by [Philippe Wuyts](https://unsplash.com/photos/_h7aBovKia4).
 
 ![Red rock cliffs lit by the setting sun above a rocky slope](1016-730x487.jpg)
 

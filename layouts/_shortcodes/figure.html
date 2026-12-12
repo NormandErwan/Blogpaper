@@ -34,6 +34,9 @@
 		{{- $height = $image.height -}}
 	{{- end -}}
 
+	{{- with $image.avifSrcset -}}
+		<picture><source type="image/avif" srcset="{{ . }}" sizes="{{ $sizes }}">
+	{{- end -}}
 	<img src="{{ $src }}"
 		{{- with $image.srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end -}}
 		{{- if or (.Get "alt") (.Get "caption") }}
@@ -42,6 +45,7 @@
 		{{- with $width }} width="{{ . }}"{{ end -}}
 		{{- with $height }} height="{{ . }}"{{ end -}}
 		{{- with .Get "loading" | default "lazy" }} loading="{{ . }}"{{ end }} decoding="async"><!-- Closing img tag -->
+	{{- if $image.avifSrcset }}</picture>{{ end -}}
 	{{- if .Get "link" }}</a>{{ end -}}
 	{{- if or (or (.Get "title") (.Get "caption")) (.Get "attr") -}}
 		<figcaption>

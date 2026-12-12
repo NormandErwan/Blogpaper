@@ -6,6 +6,7 @@
 {{- $u := urls.Parse .Destination -}}
 {{- $src := $u.String -}}
 {{- $attributes := dict "loading" "lazy" "decoding" "async" -}}
+{{- $avifSrcset := "" -}}
 {{- if not $u.IsAbs -}}
   {{- $path := strings.TrimPrefix "./" $u.Path -}}
   {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
@@ -14,6 +15,7 @@
     {{- with $image.width -}}
       {{- $attributes = merge $attributes (dict "width" . "height" $image.height) -}}
     {{- end -}}
+    {{- $avifSrcset = $image.avifSrcset -}}
     {{- with $image.srcset -}}
       {{- /* Must match assets/css/blogpaper.scss: content images fill .container at most, see banner-figure */ -}}
       {{- $attributes = merge $attributes (dict "srcset" . "sizes" "(min-width: 750px) 730px, calc(100vw - 20px)") -}}
@@ -29,6 +31,9 @@
   {{- end -}}
 {{- end -}}
 {{- $attributes = merge $attributes .Attributes -}}
+{{- with $avifSrcset -}}
+  <picture><source type="image/avif" srcset="{{ . }}" sizes="{{ $attributes.sizes }}">
+{{- end -}}
 <img src="{{ $src }}" alt="{{ .PlainText }}"
   {{- with .Title }} title="{{ . }}" {{- end -}}
   {{- range $k, $v := $attributes -}}
@@ -36,4 +41,5 @@
       {{- printf " %s=%q" $k (string $v | transform.HTMLEscape) | safeHTMLAttr -}}
     {{- end -}}
   {{- end -}}>
+{{- if $avifSrcset }}</picture>{{ end -}}
 {{- /**/ -}}

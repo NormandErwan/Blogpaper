@@ -14,7 +14,7 @@ tags = [
 ]
 features = [
   "Full-width banner images, per page or inherited from the section",
-  "Responsive WebP images with srcset",
+  "Responsive AVIF and WebP images with srcset",
   "Open Graph and Twitter / X cards",
   "JSON-LD structured data",
   "RSS feeds",

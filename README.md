@@ -10,7 +10,7 @@ See the [style guide](https://normanderwan.github.io/Blogpaper/posts/style-guide
 
 ## Install
 
-1. Install [Hugo](https://gohugo.io/installation/) 0.158.0 or later (any edition) and [Dart Sass](https://sass-lang.com/install/).
+1. Install [Hugo](https://gohugo.io/installation/) 0.162.0 or later (any edition) and [Dart Sass](https://sass-lang.com/install/).
 2. If you're using Hugo for the first time, follow the
 [Hugo's quick start tutorial](https://gohugo.io/getting-started/quick-start/) first.
 3. Copy the theme in your site:
@@ -68,7 +68,7 @@ the next section to configure your site and add banner images on your pages.
     enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
 
-    This theme requires Hugo 0.158.0 or later and Dart Sass.
+    This theme requires Hugo 0.162.0 or later and Dart Sass.
     See <https://gohugo.io/getting-started/configuration/> for more configuration settings (such as `mainSections` or
     `pagination.pagerSize`).
     See also how to configure [post summaries](https://gohugo.io/content-management/summaries/) on the homepage.
@@ -170,8 +170,8 @@ Example — taller summary cards with a minimum hero height:
 
 ## Publish only the images in use
 
-Pages show banners as resized WebP images, and social cards (Open Graph, Twitter / X, JSON-LD) use an
-800 px wide JPEG. The original banner images are not used, but Hugo publishes every page resource by
+Pages show banners as resized AVIF images with a WebP fallback, and social cards (Open Graph,
+Twitter / X, JSON-LD) use an 800 px wide JPEG. The original banner images are not used, but Hugo publishes every page resource by
 default. To publish only the images that templates use, add to your site configuration:
 
 ```yml
@@ -282,7 +282,8 @@ to your site's `layouts/`; its spacing comes from the `--archives__*` CSS custom
 ## Markdown images
 
 Markdown images (`![alt](image.jpg)`) of your page bundles or of your `assets` folder are served like
-banners: as WebP images at several widths (never upscaled), with `width`, `height` and lazy loading.
+banners: in a `<picture>` element, as AVIF images with a WebP fallback, at several widths (never
+upscaled), with `width`, `height` and lazy loading.
 SVG, GIF and remote images are served as is. To override an attribute, e.g. to load an image above
 the fold eagerly, use Hugo's [Markdown attributes](https://gohugo.io/content-management/markdown-attributes/):
 

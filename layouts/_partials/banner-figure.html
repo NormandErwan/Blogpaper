@@ -13,9 +13,13 @@
   <a href="{{ . }}" aria-hidden="true" tabindex="-1">
   {{- end -}}
 
+  {{- with $image.avifSrcset -}}
+  <picture><source type="image/avif" srcset="{{ . }}" sizes="{{ $sizes }}" />
+  {{- end -}}
   <img src="{{ $image.src }}" {{- with $image.srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }} alt="{{ .alt }}"
     {{- with $image.width }} width="{{ . }}" height="{{ $image.height }}" {{- end }}
     {{- if .page_href }} loading="lazy" decoding="async" {{- else }} fetchpriority="high" {{- end }} />
+  {{- if $image.avifSrcset }}</picture>{{ end -}}
 
   {{- with .page_href -}}
   </a>
