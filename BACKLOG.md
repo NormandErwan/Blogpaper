@@ -46,14 +46,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ## Tasks
 
-### pad-table-cells: Give table cells horizontal padding
-- **Status:** ready
-- **Context:** Table cells have no padding, so adjacent cells' text touches ("MercuryTerrestrial" in the style guide's wide table at 375 px). Found while checking `wrap-tables-for-mobile`. Changes the look of every table, on desktop too.
-- **Next:** Add a `--table-cell-padding` CSS variable in `:root` and apply it to `th, td` in `assets/css/blogpaper.scss`.
-- **Done when:**
-  - [ ] Adjacent cells of the style guide's tables are visibly separated, at 375 px and on desktop.
-  - [ ] The README lists the variable with the other CSS custom properties.
-
 ### add-avif-banners: Serve banners as AVIF with a WebP fallback
 - **Status:** needs owner: raise the minimum Hugo version to 0.162, or keep 0.158 and make AVIF opt-in
 - **Context:** Hugo encodes AVIF since 0.162 (https://gohugo.io/configuration/imaging/#avif); the theme requires 0.158. AVIF banners are smaller than WebP, but each variant adds build time. A `<picture>` element keeps WebP as the fallback.

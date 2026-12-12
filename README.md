@@ -333,8 +333,10 @@ from the theme's i18n files (`headingAnchor`). To change the markup, copy
 Markdown tables render in a container that scrolls horizontally when the table is wider than the
 page, so a wide table does not overflow narrow screens. Keyboard users can focus the container to
 scroll it; screen readers name it from the theme's i18n files (`table`, e.g. "Table 1"). Column
-alignment from Markdown is kept. To change the markup, copy `layouts/_markup/render-table.html` to
-your site's `layouts/_markup/`.
+alignment from Markdown is kept. Cells are separated by the `--table-cell-padding` CSS custom
+property (default `0 1rem`); the first and last columns have no outer padding, so the table lines up
+with the text. To change the markup, copy `layouts/_markup/render-table.html` to your site's
+`layouts/_markup/`.
 
 ## Syntax highlighting
 
