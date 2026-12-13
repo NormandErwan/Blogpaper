@@ -26,7 +26,7 @@ See the [style guide](https://normanderwan.github.io/Blogpaper/posts/style-guide
         ```yml
         module:
           imports:
-            - path: github.com/NormandErwan/Blogpaper
+            - path: github.com/NormandErwan/Blogpaper/v2
         ```
 
     - As a git submodule. From your site folder, execute:
@@ -105,10 +105,13 @@ To refresh the images in `images/` after a visual change:
 From your site folder, execute:
 
 - Hugo module:
+    1. If your `hugo.yaml` imports `github.com/NormandErwan/Blogpaper`, change that path to
+       `github.com/NormandErwan/Blogpaper/v2`: the old path stays on version 1.
+    2. Execute:
 
-    ```bash
-    hugo mod get -u github.com/NormandErwan/Blogpaper
-    ```
+        ```bash
+        hugo mod get -u github.com/NormandErwan/Blogpaper/v2
+        ```
 
 - Git submodule:
 
