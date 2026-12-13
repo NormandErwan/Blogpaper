@@ -27,20 +27,17 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ## Tasks
 
 ### create-starter-repo: Publish a starter repository for new sites
-- **Status:** blocked: the session cannot create a repository (HTTP 403 "Resource not accessible by integration"); waits on owner step 1
-- **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session cannot create repositories (HTTP 403), so creating and publishing it are owner steps. The deploy job fails until Pages is enabled (owner step 3). The owner chose (2026-12-13) to build it on the `/v2` path; it pins `v2.0.0`, tagged 2026-12-13. A session built the starter (hugo.yaml, a hello-world post, the archives page, a Pages workflow mirroring the theme's `gh-pages.yml` with `actions/setup-go` and `actions/configure-pages` for the baseURL, Renovate config, README, MIT license); it built locally with Hugo 0.172.0 and `--panicOnWarning`.
-- **Next:** Once `NormandErwan/blogpaper-starter` exists, attach it to the session and push the starter to `main`; if the session that built it is gone, rebuild it from the Context.
+- **Status:** in progress (fix/build-without-pages in NormandErwan/blogpaper-starter)
+- **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session cannot create repositories (HTTP 403), so creating and publishing it are owner steps. The owner created the repository (2026-12-13) and the session pushed the starter to its `main`. Its first run failed at `actions/configure-pages`, which needs Pages enabled: https://github.com/NormandErwan/blogpaper-starter/pull/1 builds without Pages and deploys only once Pages is enabled (owner step 2). The owner chose (2026-12-13) to build it on the `/v2` path; it pins `v2.0.0`, tagged 2026-12-13. A session built the starter (hugo.yaml, a hello-world post, the archives page, a Pages workflow mirroring the theme's `gh-pages.yml` with `actions/setup-go` and `actions/configure-pages` for the baseURL, Renovate config, README, MIT license); it built locally with Hugo 0.172.0 and `--panicOnWarning`.
+- **Next:** Once https://github.com/NormandErwan/blogpaper-starter/pull/1 merges, check that the `build` job passes on the starter's `main`, then add the starter's link to the theme's README.
 - **Done when:**
   - [ ] The starter builds in CI and deploys to GitHub Pages.
   - [ ] Renovate keeps its Hugo version and theme module up to date.
   - [ ] The theme's README links to it.
 - **Owner steps:**
-  1. Now, create the empty private repository: `gh api user/repos -f name=blogpaper-starter -F private=true`
-     - Check: `gh api repos/NormandErwan/blogpaper-starter --jq .private` prints `true`.
-     - Undo: `gh api -X DELETE repos/NormandErwan/blogpaper-starter` (needs the `delete_repo` scope).
-  2. Once the `build` job passes on the starter's `main`, make the repository public and a template: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=public -F is_template=true`
+  1. Once the `build` job passes on the starter's `main`, make the repository public and a template: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=public -F is_template=true`
      - Check: https://github.com/NormandErwan/blogpaper-starter shows a "Use this template" button.
      - Undo: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=private -F is_template=false`
-  3. Enable GitHub Pages from Actions: `gh api repos/NormandErwan/blogpaper-starter/pages -f build_type=workflow`, then re-run the failed `deploy` job: `gh run rerun --failed -R NormandErwan/blogpaper-starter "$(gh run list -R NormandErwan/blogpaper-starter -L 1 --json databaseId --jq '.[0].databaseId')"`
+  2. Enable GitHub Pages from Actions, then run the workflow: `gh api repos/NormandErwan/blogpaper-starter/pages -f build_type=workflow && gh workflow run pages.yml -R NormandErwan/blogpaper-starter`
      - Check: https://normanderwan.github.io/blogpaper-starter/ shows the "Hello, world" post.
      - Undo: `gh api -X DELETE repos/NormandErwan/blogpaper-starter/pages`
