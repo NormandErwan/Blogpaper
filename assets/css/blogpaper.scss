@@ -25,7 +25,7 @@
   --color-link-underline-opacity: 0.5;
 
   --font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", Times, serif;
-  --font-family-metadata: system-font;
+  --font-family-metadata: system-font, system-ui, sans-serif; // The generic fonts apply when none of the system-font fonts is installed
   --font-size: 2rem;
   --font-line-height: 1.75;
 
