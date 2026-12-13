@@ -44,7 +44,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### create-starter-repo: Publish a starter repository for new sites
 - **Status:** ready
-- **Blocked by:** support-hugo-module
+- **Blocked by:** tag-module-release
 - **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session can only create private repositories, so publishing it is an owner step.
 - **Next:** Create the private repository `NormandErwan/blogpaper-starter` with a minimal site importing the theme as a module and a GitHub Pages workflow.
 - **Done when:**
