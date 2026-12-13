@@ -34,4 +34,9 @@ The custom properties of each feature are on its page:
 - `--alert--<type>-color`: [Alerts]({{< ref "alerts" >}})
 - `--table-cell-padding`: [Tables]({{< ref "tables" >}})
 
-The colours and fonts of the whole theme are the custom properties at the top of [`assets/css/blogpaper.scss`](https://github.com/NormandErwan/Blogpaper/blob/main/assets/css/blogpaper.scss).
+The fonts are two custom properties:
+
+- `--font-family`: the text, by default Georgia, then other serif fonts.
+- `--font-family-metadata`: the menu, the dates and the captions, by default `system-font, system-ui, sans-serif`. `system-font` is the first installed of the macOS, Windows, Ubuntu and Android fonts its `@font-face` lists; `system-ui` and `sans-serif` apply when none is installed.
+
+The colours and the other properties of the whole theme are the custom properties at the top of [`assets/css/blogpaper.scss`](https://github.com/NormandErwan/Blogpaper/blob/main/assets/css/blogpaper.scss).
