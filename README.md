@@ -96,6 +96,7 @@ To refresh the images in `images/` after a visual change:
 
     ```bash
     npm ci --prefix scripts/screenshots
+    npm exec --prefix scripts/screenshots -- playwright install chromium
     node scripts/screenshots/capture.mjs
     ```
 

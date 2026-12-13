@@ -8,7 +8,9 @@
 // Needs Hugo and Dart Sass on the PATH, and the theme's fonts installed (Georgia, and one of the
 // system-font fonts such as Segoe UI or Roboto): the captures show whichever fonts the machine has.
 // From the repository root, execute:
-//   npm ci --prefix scripts/screenshots && node scripts/screenshots/capture.mjs
+//   npm ci --prefix scripts/screenshots
+//   npm exec --prefix scripts/screenshots -- playwright install chromium
+//   node scripts/screenshots/capture.mjs
 
 import { execFileSync } from "node:child_process";
 import { cp, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
@@ -93,8 +95,9 @@ async function removeBanners(dir) {
 
 const work = await mkdtemp(join(tmpdir(), "blogpaper-screenshots-"));
 const servers = {};
-const browser = await chromium.launch();
+let browser;
 try {
+  browser = await chromium.launch();
   const bareSource = join(work, "bare-src");
   await cp(exampleSite, bareSource, {
     recursive: true,
@@ -121,7 +124,7 @@ try {
     }
   }
 } finally {
-  await browser.close();
+  await browser?.close();
   for (const server of Object.values(servers)) server.close();
   await rm(work, { recursive: true, force: true });
 }
