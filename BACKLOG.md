@@ -19,19 +19,12 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] Every task below is done or dropped.
 - **Tasks:**
   - [x] support-hugo-module
-  - [ ] tag-module-release
   - [ ] publish-documentation-site
   - [ ] create-starter-repo
   - [ ] refresh-gallery-screenshots
+  - [ ] tag-module-release
 
 ## Tasks
-
-### tag-module-release: Tag a release so module installs get the current theme
-- **Status:** needs owner: the version number, `v1.1.0` (same module path, but the 2026 redesign ships under a minor) or `v2.0.0` (needs the module path `github.com/NormandErwan/Blogpaper/v2` in `go.mod` and the README, as Go requires for major versions 2 and above)
-- **Context:** Go resolves a module import to the latest semver tag, not to `main`. The latest tag is `v1.0.4` (2021-02-04), so `hugo mod get github.com/NormandErwan/Blogpaper` installs the 2021 theme until a newer tag exists: seen when a scratch site fetched the module before `go.mod` was merged. The session cannot push tags, so the tag itself is an owner step.
-- **Next:** Once the owner picks the version, write the `Owner steps` (create the tag on `main`), and for `v2.0.0` change the module path in `go.mod` and the README first.
-- **Done when:**
-  - [ ] `hugo mod get github.com/NormandErwan/Blogpaper` in a scratch site resolves to a commit that contains `go.mod`.
 
 ### publish-documentation-site: Document every feature on the demo site
 - **Status:** ready
@@ -63,3 +56,15 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Done when:**
   - [ ] Every image in `images/` shows the current demo, at the gallery's ratio and minimum sizes.
   - [ ] The capture script is committed, so the next refresh is one command.
+
+### tag-module-release: Release v2.0.0 so module installs get the current theme
+- **Status:** ready
+- **Context:** Go resolves a module import to the latest semver tag, not to `main`. The latest tag is `v1.0.4` (2021-02-04), so `hugo mod get github.com/NormandErwan/Blogpaper` installs the 2021 theme until a newer tag exists: seen when a scratch site fetched the module before `go.mod` was merged. The owner chose `v2.0.0` (2026-12-13), last in the backlog. From v2 on, Go requires the module path `github.com/NormandErwan/Blogpaper/v2` (https://go.dev/ref/mod#major-version-suffixes). The session cannot push tags, so the tag is an owner step.
+- **Next:** Change the module path to `github.com/NormandErwan/Blogpaper/v2` in `go.mod` and in the README's Install and Upgrade sections, then test a scratch site importing that path from the pushed branch.
+- **Done when:**
+  - [ ] `go.mod` and the README use the `/v2` module path.
+  - [ ] `hugo mod get github.com/NormandErwan/Blogpaper/v2` in a scratch site resolves to `v2.0.0`, and the site builds with `hugo --panicOnWarning`.
+- **Owner steps:** after the PR changing the module path merges
+  1. Tag `main` as `v2.0.0`: `gh api repos/NormandErwan/Blogpaper/git/refs -f ref=refs/tags/v2.0.0 -f sha="$(gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha)"`
+     - Check: `gh api repos/NormandErwan/Blogpaper/git/refs/tags/v2.0.0 --jq .object.sha` prints the same SHA as `gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha`.
+     - Undo: `gh api -X DELETE repos/NormandErwan/Blogpaper/git/refs/tags/v2.0.0`. Once a site has fetched the version, the Go module proxy keeps serving it, so a wrong tag is then fixed with `v2.0.1`, not by deleting it.
