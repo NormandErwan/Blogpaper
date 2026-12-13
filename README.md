@@ -280,6 +280,20 @@ menus:
 The dates follow the `datetimeFormat` param. To change the markup, copy `layouts/archives.html`
 to your site's `layouts/`. Its spacing comes from the `--archives__*` CSS custom properties.
 
+## Pages per list page
+
+Lists show Hugo's `pagination.pagerSize` pages per page (10 by default). To change it for one
+section, add `pagerSize` to the front matter of its `_index.md`, for example `content/docs/_index.md`:
+
+```yml
+---
+title: Documentation
+pagerSize: 20
+---
+```
+
+It also works in the homepage's `content/_index.md`.
+
 ## Markdown images
 
 Markdown images (`![alt](image.jpg)`) of your page bundles or of your `assets` folder are served as
