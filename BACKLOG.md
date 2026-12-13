@@ -19,21 +19,12 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] Every task below is done or dropped.
 - **Tasks:**
   - [x] support-hugo-module
-  - [ ] publish-documentation-site
+  - [x] publish-documentation-site
   - [ ] create-starter-repo
   - [ ] refresh-gallery-screenshots
   - [ ] tag-module-release
 
 ## Tasks
-
-### publish-documentation-site: Document every feature on the demo site
-- **Status:** ready
-- **Context:** Blowfish, Congo, Ananke and Stack each have a documentation site. Blogpaper's documentation is the README; its demo (https://normanderwan.github.io/Blogpaper/) is the example site. Turning the example site into documentation keeps one site to maintain.
-- **Next:** Draft a `docs` section in `exampleSite/content/` with one page per feature, each showing the feature it describes.
-- **Done when:**
-  - [ ] Each configuration param and front matter field in the README has a page on the demo site, showing it in use.
-  - [ ] The README links to these pages instead of duplicating them, or states which one is the source of truth.
-  - [ ] The demo site's menu links to the documentation.
 
 ### create-starter-repo: Publish a starter repository for new sites
 - **Status:** ready

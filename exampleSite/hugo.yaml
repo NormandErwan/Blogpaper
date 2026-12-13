@@ -3,6 +3,10 @@ locale: en
 title: Blogpaper
 enableRobotsTXT: true
 
+# Only the posts on the homepage and the archive page, not the documentation, which has more pages.
+mainSections:
+  - posts
+
 # Fewer posts per page than Hugo's default (10), so the demo shows the pagination.
 pagination:
   pagerSize: 3
@@ -29,6 +33,8 @@ params:
 
 menus:
   main:
+    - name: Documentation
+      url: /docs
     - name: Archives
       url: /archives
     - name: About
