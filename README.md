@@ -3,10 +3,10 @@
 > A graphical newspaper like blog theme for Hugo.
 
 See the [live demo](https://normanderwan.github.io/Blogpaper/):
-[![Example of a homepage](https://raw.githubusercontent.com/NormandErwan/Blogpaper/main/images/screenshot.png)](https://normanderwan.github.io/Blogpaper/)
+[![Example of a homepage](https://raw.githubusercontent.com/NormandErwan/Blogpaper/main/images/screenshot.jpg)](https://normanderwan.github.io/Blogpaper/)
 
 See the [style guide](https://normanderwan.github.io/Blogpaper/posts/style-guide/):
-[![Example of a post page](https://raw.githubusercontent.com/NormandErwan/Blogpaper/main/images/post-page.gif)](https://normanderwan.github.io/Blogpaper/posts/style-guide/)
+[![Example of a post page](https://raw.githubusercontent.com/NormandErwan/Blogpaper/main/images/post-page.jpg)](https://normanderwan.github.io/Blogpaper/posts/style-guide/)
 
 ## Install
 
@@ -52,7 +52,7 @@ the next section to configure your site and add banner images on your pages.
 
 |                           After install homepage                           |                           After install post page                            |
 |:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------:|
-| ![Example of a homepage after install](https://raw.githubusercontent.com/NormandErwan/Blogpaper/main/images/after-install-homepage.jpg) | ![Example of a post page after install](https://raw.githubusercontent.com/NormandErwan/Blogpaper/main/images/after-install-post-page.jpg) |
+| ![Example of a homepage after install](https://raw.githubusercontent.com/NormandErwan/Blogpaper/main/images/after-install-homepage.png) | ![Example of a post page after install](https://raw.githubusercontent.com/NormandErwan/Blogpaper/main/images/after-install-post-page.png) |
 
 ## Documentation
 
@@ -87,6 +87,17 @@ I'm not a web designer so I'm open to any design suggestions! :-)
 
 If you'd like to contribute, please [fork the repository](https://github.com/NormandErwan/Blogpaper/fork) and use a
 feature branch. Pull requests are warmly welcome!
+
+To refresh the images in `images/` after a visual change:
+
+1. Install [Node.js](https://nodejs.org/), Hugo and Dart Sass.
+2. Install the theme's fonts if your system lacks them: Georgia, and Segoe UI or Roboto.
+3. From the repository root, execute:
+
+    ```bash
+    npm ci --prefix scripts/screenshots
+    node scripts/screenshots/capture.mjs
+    ```
 
 ## Upgrade
 
