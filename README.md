@@ -13,19 +13,35 @@ See the [style guide](https://normanderwan.github.io/Blogpaper/posts/style-guide
 1. Install [Hugo](https://gohugo.io/installation/) 0.162.0 or later (any edition) and [Dart Sass](https://sass-lang.com/install/).
 2. If you're using Hugo for the first time, follow the
 [Hugo's quick start tutorial](https://gohugo.io/getting-started/quick-start/) first.
-3. Copy the theme in your site:
+3. Add the theme to your site, with either method:
+    - As a [Hugo module](https://gohugo.io/hugo-modules/use-modules/), which needs [Go](https://go.dev/doc/install) and
+      Git. From your site folder, execute:
 
-    ```bash
-    git submodule add https://github.com/NormandErwan/Blogpaper themes/Blogpaper
-    ```
+        ```bash
+        hugo mod init github.com/<your-user>/<your-site>
+        ```
 
-4. Edit your `hugo.yaml`:
+        Then add to your `hugo.yaml`:
 
-    ```yml
-    theme: Blogpaper
-    ```
+        ```yml
+        module:
+          imports:
+            - path: github.com/NormandErwan/Blogpaper
+        ```
 
-5. Generate your site!
+    - As a git submodule. From your site folder, execute:
+
+        ```bash
+        git submodule add https://github.com/NormandErwan/Blogpaper themes/Blogpaper
+        ```
+
+        Then add to your `hugo.yaml`:
+
+        ```yml
+        theme: Blogpaper
+        ```
+
+4. Generate your site!
 
     ```bash
     hugo server -D
@@ -388,9 +404,17 @@ feature branch. Pull requests are warmly welcome!
 
 From your site folder, execute:
 
-```bash
-git submodule update --remote themes/Blogpaper
-```
+- Hugo module:
+
+    ```bash
+    hugo mod get -u github.com/NormandErwan/Blogpaper
+    ```
+
+- Git submodule:
+
+    ```bash
+    git submodule update --remote themes/Blogpaper
+    ```
 
 ## Build the example site
 

@@ -18,20 +18,13 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Done when:**
   - [ ] Every task below is done or dropped.
 - **Tasks:**
-  - [ ] support-hugo-module
+  - [x] support-hugo-module
   - [ ] publish-documentation-site
   - [ ] create-starter-repo
   - [ ] refresh-gallery-screenshots
+  - [ ] tag-module-release
 
 ## Tasks
-
-### support-hugo-module: Make the theme installable as a Hugo module
-- **Status:** ready
-- **Context:** The README documents a git copy or submodule. Ananke and Blowfish also document installing as a Hugo module, the method current Hugo docs recommend, which needs a `go.mod` at the theme root.
-- **Next:** Run `hugo mod init github.com/NormandErwan/Blogpaper` at the repository root and test importing the module from a scratch site.
-- **Done when:**
-  - [ ] A scratch site with `module.imports` pointing to the theme builds with `hugo --panicOnWarning`.
-  - [ ] The README documents the module install next to the existing method.
 
 ### publish-documentation-site: Document every feature on the demo site
 - **Status:** ready
@@ -44,7 +37,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### create-starter-repo: Publish a starter repository for new sites
 - **Status:** ready
-- **Blocked by:** support-hugo-module
+- **Blocked by:** tag-module-release
 - **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session can only create private repositories, so publishing it is an owner step.
 - **Next:** Create the private repository `NormandErwan/blogpaper-starter` with a minimal site importing the theme as a module and a GitHub Pages workflow.
 - **Done when:**
@@ -63,3 +56,15 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Done when:**
   - [ ] Every image in `images/` shows the current demo, at the gallery's ratio and minimum sizes.
   - [ ] The capture script is committed, so the next refresh is one command.
+
+### tag-module-release: Release v2.0.0 so module installs get the current theme
+- **Status:** ready
+- **Context:** Go resolves a module import to the latest semver tag, not to `main`. The latest tag is `v1.0.4` (2021-02-04), so `hugo mod get github.com/NormandErwan/Blogpaper` installs the 2021 theme until a newer tag exists: seen when a scratch site fetched the module before `go.mod` was merged. The owner chose `v2.0.0` (2026-12-13), last in the backlog. From v2 on, Go requires the module path `github.com/NormandErwan/Blogpaper/v2` (https://go.dev/ref/mod#major-version-suffixes). The session cannot push tags, so the tag is an owner step.
+- **Next:** Change the module path to `github.com/NormandErwan/Blogpaper/v2` in `go.mod` and in the README's Install and Upgrade sections, then test a scratch site importing that path from the pushed branch.
+- **Done when:**
+  - [ ] `go.mod` and the README use the `/v2` module path.
+  - [ ] `hugo mod get github.com/NormandErwan/Blogpaper/v2` in a scratch site resolves to `v2.0.0`, and the site builds with `hugo --panicOnWarning`.
+- **Owner steps:** after the PR changing the module path merges
+  1. Tag `main` as `v2.0.0`: `gh api repos/NormandErwan/Blogpaper/git/refs -f ref=refs/tags/v2.0.0 -f sha="$(gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha)"`
+     - Check: `gh api repos/NormandErwan/Blogpaper/git/refs/tags/v2.0.0 --jq .object.sha` prints the same SHA as `gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha`.
+     - Undo: `gh api -X DELETE repos/NormandErwan/Blogpaper/git/refs/tags/v2.0.0`. Once a site has fetched the version, the Go module proxy keeps serving it, so a wrong tag is then fixed with `v2.0.1`, not by deleting it.
