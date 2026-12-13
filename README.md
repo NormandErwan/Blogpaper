@@ -102,18 +102,16 @@ To refresh the images in `images/` after a visual change:
 
 ## Upgrade
 
-From your site folder, execute:
-
 - Hugo module:
     1. If your `hugo.yaml` imports `github.com/NormandErwan/Blogpaper`, change that path to
        `github.com/NormandErwan/Blogpaper/v2`: the old path stays on version 1.
-    2. Execute:
+    2. From your site folder, execute:
 
         ```bash
         hugo mod get -u github.com/NormandErwan/Blogpaper/v2
         ```
 
-- Git submodule:
+- Git submodule, from your site folder, execute:
 
     ```bash
     git submodule update --remote themes/Blogpaper
