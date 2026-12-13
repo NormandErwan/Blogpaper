@@ -19,11 +19,19 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] Every task below is done or dropped.
 - **Tasks:**
   - [x] support-hugo-module
+  - [ ] tag-module-release
   - [ ] publish-documentation-site
   - [ ] create-starter-repo
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
+
+### tag-module-release: Tag a release so module installs get the current theme
+- **Status:** needs owner: the version number, `v1.1.0` (same module path, but the 2026 redesign ships under a minor) or `v2.0.0` (needs the module path `github.com/NormandErwan/Blogpaper/v2` in `go.mod` and the README, as Go requires for major versions 2 and above)
+- **Context:** Go resolves a module import to the latest semver tag, not to `main`. The latest tag is `v1.0.4` (2021-02-04), so `hugo mod get github.com/NormandErwan/Blogpaper` installs the 2021 theme until a newer tag exists: seen when a scratch site fetched the module before `go.mod` was merged. The session cannot push tags, so the tag itself is an owner step.
+- **Next:** Once the owner picks the version, write the `Owner steps` (create the tag on `main`), and for `v2.0.0` change the module path in `go.mod` and the README first.
+- **Done when:**
+  - [ ] `hugo mod get github.com/NormandErwan/Blogpaper` in a scratch site resolves to a commit that contains `go.mod`.
 
 ### publish-documentation-site: Document every feature on the demo site
 - **Status:** ready
