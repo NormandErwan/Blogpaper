@@ -63,7 +63,7 @@ the next section to configure your site and add banner images on your pages.
     title: # Your site title
     baseURL: # Hostname (and path) to the root, e.g. https://bep.is/
     copyright: # Optional, will be displayed on site's footer, if this line is removed an default copyright will be generated
-    locale: en # The language code of your site, by default "en" (named languageCode before Hugo 0.158)
+    locale: en # The language code of your site, by default "en"
     menus:
       main: # Optional, the menu to display on top-right of your site, see https://gohugo.io/templates/menu-templates/#site-config-menus
         - name: About
@@ -73,19 +73,18 @@ the next section to configure your site and add banner images on your pages.
       subtitleLength: 25 # The number of words on the subtitle of a page
       author:
         name: # Your name
-      navHome: # Optional, the label of the home link in the navigation bar, by default the site title
-      twitterHandle: # Optional, your Twitter / X handle without the @, used for the twitter:site meta tag
-      datetimeFormat: ":date_long" # Optional, the date format of the pages: a Go layout like "January 2, 2006" or a localized token like ":date_medium", see https://gohugo.io/functions/time/format/ (this is a theme param, not a Hugo setting)
-      readingTime: true # Optional, shows the reading time next to the date of pages, set to false to hide it (see Reading time below)
-      toc: true # Optional, shows a collapsed table of contents before the content of long pages, set to false to hide it (see Table of contents below)
+      navHome: # Optional, the home link label, by default the site title
+      twitterHandle: # Optional, your Twitter / X handle without the @
+      datetimeFormat: ":date_long" # Optional, the date format of the pages, e.g. "January 2, 2006" or ":date_medium", see https://gohugo.io/functions/time/format/
+      readingTime: true # Optional, set to false to hide the reading time (see Reading time below)
+      toc: true # Optional, set to false to hide the table of contents (see Table of contents below)
       tocMinHeadings: 3 # Optional, the number of headings from which a page shows its table of contents
-      prevNextLinks: true # Optional, links to the previous and next posts at the end of each post, set to false to hide them (see Previous and next posts below)
-      favicon: # Optional, the path of your favicon relative to the site root, e.g. favicon.svg (put the file in your static folder), kept under baseURL when it has a path
+      prevNextLinks: true # Optional, set to false to hide the previous and next post links (see Previous and next posts below)
+      favicon: # Optional, the favicon path in your static folder, e.g. favicon.svg
     enableRobotsTXT: true # Optional, generates a robots.txt file
     ```
 
-    This theme requires Hugo 0.162.0 or later and Dart Sass.
-    See <https://gohugo.io/getting-started/configuration/> for more configuration settings (such as `mainSections` or
+    See <https://gohugo.io/configuration/> for more configuration settings (such as `mainSections` or
     `pagination.pagerSize`).
     See also how to configure [post summaries](https://gohugo.io/content-management/summaries/) on the homepage.
 
@@ -145,8 +144,7 @@ the next section to configure your site and add banner images on your pages.
 
 ## Translate the theme
 
-The theme's interface strings (the skip link, the navigation and pagination labels, the alert titles, the table labels, the reading time, the table of contents and the previous and next post labels) come from its `i18n/` folder,
-which ships English (`en`) and French (`fr`). Dates are translated by Hugo.
+The theme's interface strings come from its `i18n/` folder, in English (`en`) and French (`fr`). Hugo translates dates.
 
 For a site in another language than English, set its `locale` in your `hugo.yaml`, e.g. `locale: fr`.
 
@@ -165,8 +163,8 @@ See <https://gohugo.io/functions/lang/translate/>.
 
 ## Customise banner height
 
-Banner heights are controlled by CSS custom properties. Override them with a custom CSS file in
-your `/assets/css/` folder (see the CSS customisation entry in Troubleshooting / FAQ):
+Override these CSS custom properties in a CSS file of your `/assets/css/` folder (see
+[Troubleshooting / FAQ](#troubleshooting--faq)):
 
 | Variable | Default | Description |
 |---|---|---|
@@ -174,7 +172,7 @@ your `/assets/css/` folder (see the CSS customisation entry in Troubleshooting /
 | `--summary__banner-max-height` | `30rem` | Maximum height of banners on list/homepage cards |
 | `--header--main-min-height` | `0rem` | Minimum height of the full-page header banner |
 
-Example — taller summary cards with a minimum hero height:
+Example:
 
 ```css
 :root {
@@ -186,9 +184,8 @@ Example — taller summary cards with a minimum hero height:
 
 ## Publish only the images in use
 
-Pages show banners as resized AVIF images with a WebP fallback, and social cards (Open Graph,
-Twitter / X, JSON-LD) use an 800 px wide JPEG. The original banner images are not used, but Hugo publishes every page resource by
-default. To publish only the images that templates use, add to your site configuration:
+Hugo publishes every page resource by default, including the original banner images the theme does not
+use. To publish only the images in use, add to your site configuration:
 
 ```yml
 cascade:
@@ -196,16 +193,12 @@ cascade:
       publishResources: false
 ```
 
-Images in your content must then be published by a template: the `figure` shortcode does it, and so
-does the theme's image render hook for Markdown images (see [Markdown images](#markdown-images)). If
-your site has its own `layouts/_markup/render-image.html`, it replaces the theme's and must publish
-the images itself.
+The `figure` shortcode and [Markdown images](#markdown-images) are still published. A
+`layouts/_markup/render-image.html` of your own must publish its images itself.
 
 ## Reading time
 
-Pages show their reading time next to their date, in their header and on their summary cards, e.g.
-"3 minute read". Hugo computes it from the word count (`.ReadingTime`); pages without a date don't
-show it.
+Pages with a date show their reading time next to it, e.g. "3 minute read".
 
 - To hide it on the whole site, add to your site configuration:
 
@@ -214,21 +207,18 @@ show it.
       readingTime: false
     ```
 
-- To hide it on one page, add `readingTime: false` to the page's front matter. A page's
-  `readingTime: true` shows it even when the site hides it.
+- To hide it on one page, add `readingTime: false` to its front matter. A page's `readingTime: true`
+  shows it even when the site hides it.
 
-The text comes from the theme's i18n files (`readingTime`, with a singular and a plural form, see
-[Translate the theme](#translate-the-theme)). To change the markup, copy
-`layouts/_partials/reading-time.html` to your site's `layouts/_partials/`.
+To change the text, see [Translate the theme](#translate-the-theme) (key `readingTime`). To change the
+markup, copy `layouts/_partials/reading-time.html` to your site's `layouts/_partials/`.
 
 ## Table of contents
 
-Pages with at least 3 headings show a table of contents before their content, collapsed in a
-`<details>` element that readers open with a click, without JavaScript. It lists the `##` and `###`
-headings by default; Hugo's
-[`markup.tableOfContents`](https://gohugo.io/configuration/markup/#table-of-contents) changes the
-levels for the whole site, e.g. `endLevel: 2` for `##` headings only. Only the headings listed count
-towards the minimum.
+Pages with at least 3 headings show a collapsed table of contents before their content. It lists the
+`##` and `###` headings. To change the levels, set Hugo's
+[`markup.tableOfContents`](https://gohugo.io/configuration/markup/#table-of-contents), e.g.
+`endLevel: 2` for `##` headings only. Only the headings listed count towards the minimum.
 
 - To hide it on the whole site, or to change the minimum number of headings, add to your site
   configuration:
@@ -239,20 +229,17 @@ towards the minimum.
       tocMinHeadings: 5
     ```
 
-- Both params also work in a page's front matter, where they win over the site's: `toc: false` hides
-  the table of contents on that page, `toc: true` shows it even when the site hides it,
+- Both params also work in a page's front matter, where they win over the site's, e.g.
   `tocMinHeadings: 1` shows it from the first heading.
 
-The summary text comes from the theme's i18n files (`toc`, see
-[Translate the theme](#translate-the-theme)). To change the markup, copy
-`layouts/_partials/toc.html` to your site's `layouts/_partials/`; its spacing and border come from
-the `--toc-*` CSS custom properties. It is hidden when printing.
+To change the text, see [Translate the theme](#translate-the-theme) (key `toc`). To change the markup,
+copy `layouts/_partials/toc.html` to your site's `layouts/_partials/`. Its spacing and border come
+from the `--toc-*` CSS custom properties.
 
 ## Previous and next posts
 
-Posts end with links to the previous (older) and next (newer) post of their section, each with its
-title. Only the pages of your main sections (Hugo's `mainSections` setting) get them.
-The first post has no previous link, the last one no next link.
+Posts of your main sections (Hugo's `mainSections` setting) end with links to the previous (older)
+and next (newer) post of their section. The order is Hugo's default: weight, then date.
 
 - To hide them on the whole site, add to your site configuration:
 
@@ -264,11 +251,9 @@ The first post has no previous link, the last one no next link.
 - To hide them on one post, add `prevNextLinks: false` to its front matter. A post's
   `prevNextLinks: true` shows them even when the site hides them.
 
-The order is Hugo's default sort of the section: weight, then date. The labels come from the theme's
-i18n files (`prevNextLinks` names the navigation for screen readers, `prevNextPrevious` and
-`prevNextNext` label the links, see [Translate the theme](#translate-the-theme)). To change the
-markup, copy `layouts/_partials/prev-next.html` to your site's `layouts/_partials/`; its spacing
-comes from the `--prev-next-*` CSS custom properties.
+To change the labels, see [Translate the theme](#translate-the-theme) (keys `prevNextPrevious`,
+`prevNextNext` and `prevNextLinks`). To change the markup, copy `layouts/_partials/prev-next.html` to
+your site's `layouts/_partials/`. Its spacing comes from the `--prev-next-*` CSS custom properties.
 
 ## Archive page
 
@@ -293,22 +278,22 @@ menus:
 ```
 
 The dates follow the `datetimeFormat` param. To change the markup, copy `layouts/archives.html`
-to your site's `layouts/`; its spacing comes from the `--archives__*` CSS custom properties.
+to your site's `layouts/`. Its spacing comes from the `--archives__*` CSS custom properties.
 
 ## Markdown images
 
-Markdown images (`![alt](image.jpg)`) of your page bundles or of your `assets` folder are served like
-banners: in a `<picture>` element, as AVIF images with a WebP fallback, at several widths (never
-upscaled), with `width`, `height` and lazy loading.
-SVG, GIF and remote images are served as is. To override an attribute, e.g. to load an image above
-the fold eagerly, use Hugo's [Markdown attributes](https://gohugo.io/content-management/markdown-attributes/):
+Markdown images (`![alt](image.jpg)`) of your page bundles or of your `assets` folder are served as
+responsive AVIF images with a WebP fallback, loaded lazily. SVG, GIF and remote images are served as is.
+
+To override an attribute, e.g. to load an image eagerly, use Hugo's
+[Markdown attributes](https://gohugo.io/content-management/markdown-attributes/):
 
 ```md
 ![alt](image.jpg)
 {loading="eager"}
 ```
 
-They need this in your site configuration:
+Markdown attributes need this in your site configuration:
 
 ```yml
 markup:
@@ -319,41 +304,33 @@ markup:
         block: true
 ```
 
-Images of the `figure` shortcode are served the same way; its `width`, `height` and `loading`
+The `figure` shortcode serves its images the same way. Its `width`, `height` and `loading`
 parameters override the theme's values.
 
 ## Alerts
 
-GitHub-style alerts render as callouts, with a colour per type in light and dark mode:
+GitHub-style alerts render as coloured callouts:
 
 ```md
 > [!NOTE]
 > Useful information that users should know, even when skimming content.
 ```
 
-The five GitHub types are styled: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`. Their titles
-come from the theme's i18n files (`alertNote`, `alertTip`...); text after the type replaces the title
-(`> [!TIP] My own title`). Other types render with the text colour. Change a colour with the
-`--alert--<type>-color` CSS custom properties (see [Customise banner height](#customise-banner-height)
-for how to override them).
+Types: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`. To set your own title, write it after the
+type: `> [!TIP] My own title`. To change a colour, override `--alert--<type>-color` as in
+[Customise banner height](#customise-banner-height).
 
 ## Heading anchors
 
-Each Markdown heading links to its own `id`, so readers can copy a link to a section: a `#` mark shows
-next to the heading on hover and on keyboard focus. Heading text and ids stay as Hugo generates them.
-A heading whose text already holds a link gets a separate `#` link instead, named for screen readers
-from the theme's i18n files (`headingAnchor`). To change the markup, copy
-`layouts/_markup/render-heading.html` to your site's `layouts/_markup/`.
+Each Markdown heading links to its own section, so readers can copy a link to it. A `#` shows on hover
+and keyboard focus. To change the markup, copy `layouts/_markup/render-heading.html` to your site's
+`layouts/_markup/`.
 
 ## Tables
 
-Markdown tables render in a container that scrolls horizontally when the table is wider than the
-page, so a wide table does not overflow narrow screens. Keyboard users can focus the container to
-scroll it; screen readers name it from the theme's i18n files (`table`, e.g. "Table 1"). Column
-alignment from Markdown is kept. Cells are separated by the `--table-cell-padding` CSS custom
-property (default `0 1rem`); the first and last columns have no outer padding, so the table lines up
-with the text. To change the markup, copy `layouts/_markup/render-table.html` to your site's
-`layouts/_markup/`.
+Markdown tables wider than the page scroll horizontally instead of overflowing narrow screens. To
+change the cell spacing, override the `--table-cell-padding` CSS custom property (default `0 1rem`).
+To change the markup, copy `layouts/_markup/render-table.html` to your site's `layouts/_markup/`.
 
 ## Syntax highlighting
 
