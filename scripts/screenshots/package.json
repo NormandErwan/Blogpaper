@@ -1,0 +1,13 @@
+{
+  "name": "blogpaper-screenshots",
+  "private": true,
+  "description": "Captures the theme's gallery screenshots and README images from the example site",
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "sharp": "0.35.6"
+  }
+}

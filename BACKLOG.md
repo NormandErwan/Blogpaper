@@ -21,7 +21,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] support-hugo-module
   - [x] publish-documentation-site
   - [ ] create-starter-repo
-  - [ ] refresh-gallery-screenshots
+  - [x] refresh-gallery-screenshots
   - [ ] tag-module-release
 
 ## Tasks
@@ -40,14 +40,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
      - Check: https://github.com/NormandErwan/blogpaper-starter shows a "Use this template" button.
      - Undo: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=private -F is_template=false`
 
-### refresh-gallery-screenshots: Refresh the gallery screenshots and README images
-- **Status:** ready
-- **Context:** `images/screenshot.png` (1500 × 1000), `images/tn.png` (900 × 600), `images/post-page.gif` and the `after-install-*` images predate the 2026 redesign. The Hugo themes gallery shows the first two (3:2 ratio, minimum sizes in https://github.com/gohugoio/hugoThemesSiteBuilder). The `modernise-theme` plan is finished, so the demo now shows every planned feature.
-- **Next:** Script the captures with Playwright on the built example site, at the gallery's sizes.
-- **Done when:**
-  - [ ] Every image in `images/` shows the current demo, at the gallery's ratio and minimum sizes.
-  - [ ] The capture script is committed, so the next refresh is one command.
-
 ### tag-module-release: Release v2.0.0 so module installs get the current theme
 - **Status:** ready
 - **Context:** Go resolves a module import to the latest semver tag, not to `main`. The latest tag is `v1.0.4` (2021-02-04), so `hugo mod get github.com/NormandErwan/Blogpaper` installs the 2021 theme until a newer tag exists: seen when a scratch site fetched the module before `go.mod` was merged. The owner chose `v2.0.0` (2026-12-13), last in the backlog. From v2 on, Go requires the module path `github.com/NormandErwan/Blogpaper/v2` (https://go.dev/ref/mod#major-version-suffixes). The session cannot push tags, so the tag is an owner step.
@@ -59,3 +51,11 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   1. Tag `main` as `v2.0.0`: `gh api repos/NormandErwan/Blogpaper/git/refs -f ref=refs/tags/v2.0.0 -f sha="$(gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha)"`
      - Check: `gh api repos/NormandErwan/Blogpaper/git/refs/tags/v2.0.0 --jq .object.sha` prints the same SHA as `gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha`.
      - Undo: `gh api -X DELETE repos/NormandErwan/Blogpaper/git/refs/tags/v2.0.0`. Once a site has fetched the version, the Go module proxy keeps serving it, so a wrong tag is then fixed with `v2.0.1`, not by deleting it.
+
+### fix-metadata-font-fallback: Give the metadata font a generic fallback
+- **Status:** ready
+- **Context:** `--font-family-metadata` in `assets/css/blogpaper.scss` is `system-font`, an `@font-face` whose `src` lists only `local()` fonts (Segoe UI, Ubuntu, Roboto, Tahoma...) with no generic family after it. A system with none of them shows the menu, dates and captions in the browser's default serif (Times): seen on Linux when capturing the README images. Whether macOS still matches `.SFNSText-Regular` is not checked.
+- **Next:** Set `--font-family-metadata` to `system-font, system-ui, sans-serif` (or `system-ui` alone, dropping the `@font-face`), then compare the header on Linux without the listed fonts.
+- **Done when:**
+  - [ ] Without any of the `local()` fonts installed, the menu and dates render in a sans-serif font.
+  - [ ] The `customise-the-css` docs page describes the new default value.
