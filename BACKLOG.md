@@ -18,20 +18,12 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Done when:**
   - [ ] Every task below is done or dropped.
 - **Tasks:**
-  - [ ] support-hugo-module
+  - [x] support-hugo-module
   - [ ] publish-documentation-site
   - [ ] create-starter-repo
   - [ ] refresh-gallery-screenshots
 
 ## Tasks
-
-### support-hugo-module: Make the theme installable as a Hugo module
-- **Status:** ready
-- **Context:** The README documents a git copy or submodule. Ananke and Blowfish also document installing as a Hugo module, the method current Hugo docs recommend, which needs a `go.mod` at the theme root.
-- **Next:** Run `hugo mod init github.com/NormandErwan/Blogpaper` at the repository root and test importing the module from a scratch site.
-- **Done when:**
-  - [ ] A scratch site with `module.imports` pointing to the theme builds with `hugo --panicOnWarning`.
-  - [ ] The README documents the module install next to the existing method.
 
 ### publish-documentation-site: Document every feature on the demo site
 - **Status:** ready
