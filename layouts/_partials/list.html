@@ -3,7 +3,13 @@
 
   <div class="container">
     <div class="content">
-    {{- $paginator := .Page.Paginate .pages -}}
+    {{- /* A section's or the homepage's pagerSize front matter param overrides the site's pagination.pagerSize */ -}}
+    {{- $paginator := "" -}}
+    {{- with .Page.Params.pagerSize }}
+      {{- $paginator = $.Page.Paginate $.pages . -}}
+    {{- else }}
+      {{- $paginator = .Page.Paginate .pages -}}
+    {{- end }}
     {{- range $paginator.Pages }}
       {{ .Page.Render "summary" }}
     {{- end }}
