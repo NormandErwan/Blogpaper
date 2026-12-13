@@ -41,7 +41,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
      - Undo: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=private -F is_template=false`
 
 ### refresh-gallery-screenshots: Refresh the gallery screenshots and README images
-- **Status:** ready
+- **Status:** in progress (chore/refresh-gallery-screenshots)
 - **Context:** `images/screenshot.png` (1500 × 1000), `images/tn.png` (900 × 600), `images/post-page.gif` and the `after-install-*` images predate the 2026 redesign. The Hugo themes gallery shows the first two (3:2 ratio, minimum sizes in https://github.com/gohugoio/hugoThemesSiteBuilder). The `modernise-theme` plan is finished, so the demo now shows every planned feature.
 - **Next:** Script the captures with Playwright on the built example site, at the gallery's sizes.
 - **Done when:**
