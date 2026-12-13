@@ -29,8 +29,8 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ### create-starter-repo: Publish a starter repository for new sites
 - **Status:** ready
 - **Blocked by:** tag-module-release
-- **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session can only create private repositories, so publishing it is an owner step.
-- **Next:** Create the private repository `NormandErwan/blogpaper-starter` with a minimal site importing the theme as a module and a GitHub Pages workflow.
+- **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session can only create private repositories, so publishing it is an owner step. The owner chose (2026-12-13) to build it on the `/v2` path, pinned to a `main` pseudo-version until `v2.0.0` is tagged.
+- **Next:** Once the `/v2` module path is on `main`, create the private repository `NormandErwan/blogpaper-starter` with a minimal site importing the theme as a module and a GitHub Pages workflow.
 - **Done when:**
   - [ ] The starter builds in CI and deploys to GitHub Pages.
   - [ ] Renovate keeps its Hugo version and theme module up to date.
@@ -41,11 +41,11 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
      - Undo: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=private -F is_template=false`
 
 ### tag-module-release: Release v2.0.0 so module installs get the current theme
-- **Status:** ready
+- **Status:** owner steps pending
 - **Context:** Go resolves a module import to the latest semver tag, not to `main`. The latest tag is `v1.0.4` (2021-02-04), so `hugo mod get github.com/NormandErwan/Blogpaper` installs the 2021 theme until a newer tag exists: seen when a scratch site fetched the module before `go.mod` was merged. The owner chose `v2.0.0` (2026-12-13), last in the backlog. From v2 on, Go requires the module path `github.com/NormandErwan/Blogpaper/v2` (https://go.dev/ref/mod#major-version-suffixes). The session cannot push tags, so the tag is an owner step.
-- **Next:** Change the module path to `github.com/NormandErwan/Blogpaper/v2` in `go.mod` and in the README's Install and Upgrade sections, then test a scratch site importing that path from the pushed branch.
+- **Next:** Once `v2.0.0` is tagged, run `hugo mod get github.com/NormandErwan/Blogpaper/v2` in a scratch site and build it. Before the tag, a scratch site built from `go get github.com/NormandErwan/Blogpaper/v2@<commit>` on the PR branch (pseudo-version `v2.0.0-...`); `hugo mod get` without a version fails until `main` or a tag carries the `/v2` path.
 - **Done when:**
-  - [ ] `go.mod` and the README use the `/v2` module path.
+  - [x] `go.mod` and the README use the `/v2` module path.
   - [ ] `hugo mod get github.com/NormandErwan/Blogpaper/v2` in a scratch site resolves to `v2.0.0`, and the site builds with `hugo --panicOnWarning`.
 - **Owner steps:** after the PR changing the module path merges
   1. Tag `main` as `v2.0.0`: `gh api repos/NormandErwan/Blogpaper/git/refs -f ref=refs/tags/v2.0.0 -f sha="$(gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha)"`
