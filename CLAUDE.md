@@ -40,4 +40,5 @@ CI (`.github/workflows/gh-pages.yml`) runs the same build on every PR and deploy
 - New or changed feature -> update its page in `exampleSite/content/docs/` (a new page also gets a link in the README's Documentation list), and `theme.toml` `features` when it is a headline feature. The README holds only the install, upgrade and contribution steps.
 - Raising the minimum Hugo version -> change `hugo.toml` `[module.hugoVersion]` and say why in the PR.
 - Colour choices meet WCAG AA contrast.
+- PR whose change sites notice (a `feat` or `fix` title, or a breaking `!`) -> its line under `## [Unreleased]` in `CHANGELOG.md`, in the same PR; a breaking change under `### Breaking changes`, saying what the site must change.
 - Work not done yet lives in `BACKLOG.md` (plans and tasks).
