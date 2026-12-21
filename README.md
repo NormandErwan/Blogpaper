@@ -10,6 +10,10 @@ See the [style guide](https://normanderwan.github.io/Blogpaper/posts/style-guide
 
 ## Install
 
+To start a new site, create it from the [Blogpaper starter](https://github.com/NormandErwan/blogpaper-starter)
+template: it imports the theme as a Hugo module and publishes the site on GitHub Pages. To add the theme to an
+existing site:
+
 1. Install [Hugo](https://gohugo.io/installation/) 0.162.0 or later (any edition) and [Dart Sass](https://sass-lang.com/install/).
 2. If you're using Hugo for the first time, follow the
 [Hugo's quick start tutorial](https://gohugo.io/getting-started/quick-start/) first.

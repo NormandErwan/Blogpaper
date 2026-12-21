@@ -7,6 +7,13 @@ heading to `## [X.Y.Z] - YYYY-MM-DD`, the format of [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-21
+
+### Highlights
+
+- New sites can start from the [Blogpaper starter](https://github.com/NormandErwan/blogpaper-starter) template: the
+  theme as a Hugo module, a GitHub Pages workflow, and Renovate pull requests for new theme and Hugo versions.
+
 ## [2.0.0] - 2026-12-13
 
 ### Breaking changes
