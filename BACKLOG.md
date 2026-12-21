@@ -29,7 +29,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ### create-starter-repo: Publish a starter repository for new sites
 - **Status:** owner steps pending
 - **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. [blogpaper-starter](https://github.com/NormandErwan/blogpaper-starter) is public and a template, its GitHub Pages workflow passed on 2026-12-14. Renovate skipped its theme module, an `indirect` dependency in `go.mod`: fixed by [blogpaper-starter#2](https://github.com/NormandErwan/blogpaper-starter/pull/2). The owner chose (2026-12-21) to release v2.0.1 to check that Renovate brings a new theme version to the starter.
-- **Next:** Once the owner steps are done, check the starter's pull requests for the two Renovate updates below.
+- **Next:** Once the owner steps are done, check the starter's pull requests for the two Renovate updates below. The theme update comes 3 days after the v2.0.1 tag at the earliest: the starter's `renovate.json` sets `minimumReleaseAge`.
 - **Done when:**
   - [x] The starter builds in CI and deploys to GitHub Pages.
   - [ ] Renovate opens a starter pull request updating `github.com/NormandErwan/Blogpaper/v2` to v2.0.1, and one updating `HUGO_VERSION`.
