@@ -22,13 +22,12 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] publish-documentation-site
   - [ ] create-starter-repo
   - [x] refresh-gallery-screenshots
-  - [ ] tag-module-release
+  - [x] tag-module-release
 
 ## Tasks
 
 ### create-starter-repo: Publish a starter repository for new sites
 - **Status:** ready
-- **Blocked by:** tag-module-release
 - **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session can only create private repositories, so publishing it is an owner step. The owner chose (2026-12-13) to build it on the `/v2` path, pinned to a `main` pseudo-version until `v2.0.0` is tagged.
 - **Next:** Once the `/v2` module path is on `main`, create the private repository `NormandErwan/blogpaper-starter` with a minimal site importing the theme as a module and a GitHub Pages workflow.
 - **Done when:**
@@ -40,14 +39,10 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
      - Check: https://github.com/NormandErwan/blogpaper-starter shows a "Use this template" button.
      - Undo: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=private -F is_template=false`
 
-### tag-module-release: Release v2.0.0 so module installs get the current theme
-- **Status:** owner steps pending
-- **Context:** Go resolves a module import to the latest semver tag, not to `main`. The latest tag is `v1.0.4` (2021-02-04), so `hugo mod get github.com/NormandErwan/Blogpaper` installs the 2021 theme until a newer tag exists: seen when a scratch site fetched the module before `go.mod` was merged. The owner chose `v2.0.0` (2026-12-13), last in the backlog. From v2 on, Go requires the module path `github.com/NormandErwan/Blogpaper/v2` (https://go.dev/ref/mod#major-version-suffixes). The session cannot push tags, so the tag is an owner step.
-- **Next:** Once `v2.0.0` is tagged, run `hugo mod get github.com/NormandErwan/Blogpaper/v2` in a scratch site and build it. Before the tag, a scratch site built from `go get github.com/NormandErwan/Blogpaper/v2@<commit>` on the PR branch (pseudo-version `v2.0.0-...`); `hugo mod get` without a version fails until `main` or a tag carries the `/v2` path.
+### automate-release-notes: Publish each version's release notes with release-please
+- **Status:** needs owner: which repository's release-please setup to copy
+- **Context:** The owner chose (2026-12-21) to defer this and to copy release-please from another of their repositories, not UnityXrefMaps (which builds its notes from `CHANGELOG.md` and its pull request list on a version tag, without release-please). The v2.0.0 release notes were written by hand in that format. release-please writes `CHANGELOG.md` from commit messages, while this repo's rule has each pull request add its own line to it: the two must be reconciled.
+- **Next:** Read the release-please config and workflow of the repository the owner names, then propose how `CHANGELOG.md` is written under it.
 - **Done when:**
-  - [x] `go.mod` and the README use the `/v2` module path.
-  - [ ] `hugo mod get github.com/NormandErwan/Blogpaper/v2` in a scratch site resolves to `v2.0.0`, and the site builds with `hugo --panicOnWarning`.
-- **Owner steps:** after the PR changing the module path merges
-  1. Tag `main` as `v2.0.0`: `gh api repos/NormandErwan/Blogpaper/git/refs -f ref=refs/tags/v2.0.0 -f sha="$(gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha)"`
-     - Check: `gh api repos/NormandErwan/Blogpaper/git/refs/tags/v2.0.0 --jq .object.sha` prints the same SHA as `gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha`.
-     - Undo: `gh api -X DELETE repos/NormandErwan/Blogpaper/git/refs/tags/v2.0.0`. Once a site has fetched the version, the Go module proxy keeps serving it, so a wrong tag is then fixed with `v2.0.1`, not by deleting it.
+  - [ ] Merging a release pull request tags the version and publishes its GitHub Release with notes.
+  - [ ] `CLAUDE.md`'s changelog rule matches how `CHANGELOG.md` is now written.
