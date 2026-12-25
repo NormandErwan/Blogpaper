@@ -5,7 +5,7 @@
   # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.+)$
   HUGO_VERSION = "0.172.4"
   # renovate: datasource=github-releases depName=sass/dart-sass
-  DART_SASS_VERSION = "1.109.0"
+  DART_SASS_VERSION = "2.3.0"
 
 [build]
   publish = "public"
