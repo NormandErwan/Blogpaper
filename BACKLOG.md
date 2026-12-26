@@ -27,17 +27,20 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ## Tasks
 
 ### create-starter-repo: Publish a starter repository for new sites
-- **Status:** ready
-- **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session can only create private repositories, so publishing it is an owner step. The owner chose (2026-12-13) to build it on the `/v2` path, pinned to a `main` pseudo-version until `v2.0.0` is tagged.
-- **Next:** Once the `/v2` module path is on `main`, create the private repository `NormandErwan/blogpaper-starter` with a minimal site importing the theme as a module and a GitHub Pages workflow.
+- **Status:** owner steps pending
+- **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session cannot create repositories (HTTP 403), so creating and publishing it are owner steps. The owner created the repository (2026-12-13) and the session pushed the starter to its `main`. Its first run failed at `actions/configure-pages`, which needs Pages enabled: https://github.com/NormandErwan/blogpaper-starter/pull/1 (merged; `build` green on `main`, deploy skipped) builds without Pages and deploys only once Pages is enabled (owner step 2). The owner chose (2026-12-13) to build it on the `/v2` path; it pins `v2.0.0`, tagged 2026-12-13. A session built the starter (hugo.yaml, a hello-world post, the archives page, a Pages workflow mirroring the theme's `gh-pages.yml` with `actions/setup-go` and `actions/configure-pages` for the baseURL, Renovate config, README, MIT license); it built locally with Hugo 0.172.0 and `--panicOnWarning`.
+- **Next:** Once the owner steps are done, check the deploy and add the starter's link to the theme's README.
 - **Done when:**
   - [ ] The starter builds in CI and deploys to GitHub Pages.
   - [ ] Renovate keeps its Hugo version and theme module up to date.
   - [ ] The theme's README links to it.
-- **Owner steps:** after the starter's first green CI run
-  1. Make the repository public and a template: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=public -F is_template=true`
+- **Owner steps:**
+  1. Once the `build` job passes on the starter's `main`, make the repository public and a template: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=public -F is_template=true`
      - Check: https://github.com/NormandErwan/blogpaper-starter shows a "Use this template" button.
      - Undo: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=private -F is_template=false`
+  2. Enable GitHub Pages from Actions, then run the workflow: `gh api repos/NormandErwan/blogpaper-starter/pages -f build_type=workflow && gh workflow run pages.yml -R NormandErwan/blogpaper-starter`
+     - Check: https://normanderwan.github.io/blogpaper-starter/ shows the "Hello, world" post.
+     - Undo: `gh api -X DELETE repos/NormandErwan/blogpaper-starter/pages`
 
 ### automate-release-notes: Publish each version's release notes with release-please
 - **Status:** needs owner: which repository's release-please setup to copy
