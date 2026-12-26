@@ -7,7 +7,7 @@ heading to `## [X.Y.Z] - YYYY-MM-DD`, the format of [Keep a Changelog](https://k
 
 ## [Unreleased]
 
-## [2.0.1] - 2026-12-21
+## [2.0.1] - 2026-12-26
 
 ### Highlights
 

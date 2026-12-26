@@ -1,16 +1,5 @@
 # CLAUDE.md
 
-## Session Bootstrap
-
-`.claude/CLAUDE.md` and `.claude/skills/` are regenerated automatically at every session start by
-`.claude/hooks/session-start.sh`, which pulls them fresh from https://github.com/NormandErwan/Claude.
-They are never committed here (see `.gitignore`) - no manual sync step needed.
-
-BEFORE any response, plan or action:
-
-1. Read and follow `.claude/CLAUDE.md`.
-   If the file cannot be read, stop and report the error before proceeding.
-
 ## Project
 
 Blogpaper is a Hugo theme (Hugo + Dart Sass, versions pinned in the workflow's `env`). Build the example site to check a change:
@@ -35,8 +24,7 @@ CI (`.github/workflows/gh-pages.yml`) runs the same build on every PR and deploy
 - New user-visible string -> a key in every `i18n/*.yaml`, read with `{{ T "key" | default "English text" }}`.
 - No JavaScript in the theme. A feature that needs it -> ask first.
 - Templates use Hugo's current names (`_partials`, `_shortcodes`, `_markup`, `home.html`, `page.html`); copied embedded templates name the Hugo version they come from in a comment.
-- Writing or editing docs (README, comments, PR bodies, `BACKLOG.md`) -> follow `write-documents`:
-  - One user action per step or sentence; keep step-by-step instructions as steps.
+- Writing or editing docs (README, comments, PR bodies, `BACKLOG.md`) -> one user action per step or sentence; keep step-by-step instructions as steps.
 - New or changed feature -> update its page in `exampleSite/content/docs/` (a new page also gets a link in the README's Documentation list), and `theme.toml` `features` when it is a headline feature. The README holds only the install, upgrade and contribution steps.
 - Raising the minimum Hugo version -> change `hugo.toml` `[module.hugoVersion]` and say why in the PR.
 - Colour choices meet WCAG AA contrast.
