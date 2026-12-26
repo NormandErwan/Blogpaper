@@ -28,16 +28,24 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### create-starter-repo: Publish a starter repository for new sites
 - **Status:** owner steps pending
-- **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. The session cannot create repositories (HTTP 403), so creating and publishing it are owner steps. The owner created the repository (2026-12-13) and the session pushed the starter to its `main`. Its first run failed at `actions/configure-pages`, which needs Pages enabled: https://github.com/NormandErwan/blogpaper-starter/pull/1 (merged; `build` green on `main`, deploy skipped) builds without Pages and deploys only once Pages is enabled (owner step 2). The owner chose (2026-12-13) to build it on the `/v2` path; it pins `v2.0.0`, tagged 2026-12-13. A session built the starter (hugo.yaml, a hello-world post, the archives page, a Pages workflow mirroring the theme's `gh-pages.yml` with `actions/setup-go` and `actions/configure-pages` for the baseURL, Renovate config, README, MIT license); it built locally with Hugo 0.172.0 and `--panicOnWarning`.
-- **Next:** Once the owner steps are done, check the deploy and add the starter's link to the theme's README.
+- **Context:** Stack offers a template repository (hugo-theme-stack-starter) with the theme as a module and a deploy workflow, so a user starts a site in one click. [blogpaper-starter](https://github.com/NormandErwan/blogpaper-starter) is public and a template, its GitHub Pages workflow passed on 2026-12-14. Renovate skipped its theme module, an `indirect` dependency in `go.mod`: fixed by [blogpaper-starter#2](https://github.com/NormandErwan/blogpaper-starter/pull/2), merged 2026-12-26. The owner chose (2026-12-21) to release v2.0.1 to check that Renovate brings a new theme version to the starter.
+- **Next:** Once the owner steps are done, check the starter's pull requests for the two Renovate updates below. The theme update comes 3 days after the v2.0.1 tag at the earliest: the starter's `renovate.json` sets `minimumReleaseAge`.
 - **Done when:**
-  - [ ] The starter builds in CI and deploys to GitHub Pages.
-  - [ ] Renovate keeps its Hugo version and theme module up to date.
-  - [ ] The theme's README links to it.
-- **Owner steps:**
-  1. Once the `build` job passes on the starter's `main`, make the repository public and a template: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=public -F is_template=true`
-     - Check: https://github.com/NormandErwan/blogpaper-starter shows a "Use this template" button.
-     - Undo: `gh api -X PATCH repos/NormandErwan/blogpaper-starter -f visibility=private -F is_template=false`
-  2. Enable GitHub Pages from Actions, then run the workflow: `gh api repos/NormandErwan/blogpaper-starter/pages -f build_type=workflow && gh workflow run pages.yml -R NormandErwan/blogpaper-starter`
-     - Check: https://normanderwan.github.io/blogpaper-starter/ shows the "Hello, world" post.
-     - Undo: `gh api -X DELETE repos/NormandErwan/blogpaper-starter/pages`
+  - [x] The starter builds in CI and deploys to GitHub Pages.
+  - [ ] Renovate opens a starter pull request updating `github.com/NormandErwan/Blogpaper/v2` to v2.0.1, and one updating `HUGO_VERSION`.
+  - [x] The theme's README links to it.
+- **Owner steps:** after this pull request merges
+  1. Give Renovate access to the starter: open https://github.com/apps/renovate, click **Configure**, pick **NormandErwan**, add `blogpaper-starter` under **Repository access**, click **Save**.
+     - Check: within an hour, https://github.com/NormandErwan/blogpaper-starter/pulls lists a Renovate pull request updating `HUGO_VERSION`.
+     - Undo: same page, remove `blogpaper-starter`, click **Save**.
+  2. Tag `main` as `v2.0.1` and publish its release: `gh release create v2.0.1 --repo NormandErwan/Blogpaper --target main --title v2.0.1 --notes "New sites can start from the [Blogpaper starter](https://github.com/NormandErwan/blogpaper-starter) template: the theme as a Hugo module, a GitHub Pages workflow, and Renovate pull requests for new theme and Hugo versions. **Full diff**: https://github.com/NormandErwan/Blogpaper/compare/v2.0.0...v2.0.1"`
+     - Check: `gh api repos/NormandErwan/Blogpaper/git/refs/tags/v2.0.1 --jq .object.sha` prints the same SHA as `gh api repos/NormandErwan/Blogpaper/commits/main --jq .sha`.
+     - Undo: `gh release delete v2.0.1 --repo NormandErwan/Blogpaper --cleanup-tag --yes`. Once a site has fetched the version, the Go module proxy keeps serving it, so a wrong tag is then fixed with `v2.0.2`.
+
+### automate-release-notes: Publish each version's release notes with release-please
+- **Status:** needs owner: which repository's release-please setup to copy
+- **Context:** The owner chose (2026-12-21) to defer this and to copy release-please from another of their repositories, not UnityXrefMaps (which builds its notes from `CHANGELOG.md` and its pull request list on a version tag, without release-please). The v2.0.0 release notes were written by hand in that format. release-please writes `CHANGELOG.md` from commit messages, while this repo's rule has each pull request add its own line to it: the two must be reconciled.
+- **Next:** Read the release-please config and workflow of the repository the owner names, then propose how `CHANGELOG.md` is written under it.
+- **Done when:**
+  - [ ] Merging a release pull request tags the version and publishes its GitHub Release with notes.
+  - [ ] `CLAUDE.md`'s changelog rule matches how `CHANGELOG.md` is now written.
